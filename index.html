@@ -113,15 +113,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </section>
 </main>
 <footer>Information Management • Interactive study practice</footer>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
 <style>
-.CodeMirror{height:190px;border:1px solid #333;border-radius:7px;font:13px/1.55 Consolas,Monaco,'Courier New',monospace;background:#1e1e1e;color:#d4d4d4}
-.CodeMirror-gutters{background:#252526;border-right:1px solid #383838}.CodeMirror-linenumber{color:#858585}.CodeMirror-cursor{border-left:2px solid #fff}
-.sql-card{background:#fff}.editor-label{display:flex;justify-content:space-between;align-items:center;background:#252526;color:#ccc;border-radius:7px 7px 0 0;padding:7px 11px;font:12px Consolas,monospace}.editor-shell{border:1px solid #333;border-radius:7px;overflow:hidden;background:#1e1e1e}
+.monaco-host{height:220px;width:100%;background:#1e1e1e;border:1px solid #333;border-radius:0 0 7px 7px;overflow:hidden}
+.monaco-editor{padding-top:4px}
+.sql-card{background:#fff}.editor-label{display:flex;justify-content:space-between;align-items:center;background:#252526;color:#ccc;border-radius:7px 7px 0 0;padding:7px 11px;font:12px Consolas,monospace}
+.sql-fallback{height:220px;min-height:220px!important;resize:vertical;border:0!important;border-radius:0 0 7px 7px!important;background:#1e1e1e!important;color:#d4d4d4!important;font:13px/1.55 Consolas,Monaco,'Courier New',monospace!important;padding:12px!important;outline:none}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
@@ -248,26 +247,51 @@ const sqlTasks=[
 ];
 let sqlEditors=[];
 function renderSQL(){
- $('sqlExercises').innerHTML=sqlTasks.map((t,i)=>`<div class="sql-card"><div class="row between"><h3>${i+1}. ${t[0]}</h3><span class="pill">Written answer</span></div><p>${t[1]}</p><div class="editor-shell"><div class="editor-label"><span>● SQL Editor</span><span>SQL&nbsp;&nbsp; UTF-8</span></div><textarea id="sql${i}" spellcheck="false" placeholder="-- Write your SQL statement here"></textarea></div><div class="row" style="margin-top:8px"><button onclick="checkSQL(${i})">Check answer</button><button onclick="revealSQL(${i})">Reveal sample answer</button><button onclick="clearSQL(${i})">Clear answer</button></div><div class="feedback" id="sqlFeedback${i}"></div><div class="answer" id="sqlAns${i}"></div></div>`).join('');
- sqlEditors=[];
- for(let i=0;i<sqlTasks.length;i++){
-  const ta=$('sql'+i);
-  if(window.CodeMirror){
-   const cm=CodeMirror.fromTextArea(ta,{mode:'text/x-sql',theme:'material-darker',lineNumbers:true,indentUnit:2,tabSize:2,indentWithTabs:false,matchBrackets:true,viewportMargin:Infinity});
-   cm.setSize('100%',190);sqlEditors[i]=cm;
-   cm.on('keydown',(editor,e)=>{if(e.key==='Tab'){e.preventDefault();editor.replaceSelection('  ');}});
-  }else{ta.style.cssText='background:#1e1e1e;color:#d4d4d4;font:13px/1.55 Consolas,monospace;min-height:190px';sqlEditors[i]={getValue:()=>ta.value,setValue:v=>ta.value=v,refresh:()=>{}};}
- }
+ $('sqlExercises').innerHTML=sqlTasks.map((t,i)=>`<div class="sql-card"><div class="row between"><h3>${i+1}. ${t[0]}</h3><span class="pill">Written answer</span></div><p>${t[1]}</p><div class="editor-shell"><div class="editor-label"><span>● SQL Editor</span><span>SQL&nbsp;&nbsp; UTF-8&nbsp;&nbsp; <span id="editorStatus${i}">Loading Monaco...</span></span></div><div class="monaco-host" id="sqlEditor${i}"></div></div><div class="row" style="margin-top:8px"><button onclick="checkSQL(${i})">Check answer</button><button onclick="revealSQL(${i})">Reveal sample answer</button><button onclick="clearSQL(${i})">Clear answer</button></div><div class="feedback" id="sqlFeedback${i}"></div><div class="answer" id="sqlAns${i}"></div></div>`).join('');
+ sqlEditors=Array(sqlTasks.length).fill(null);
+ initMonacoEditors();
 }
-function sqlValue(i){return sqlEditors[i]?sqlEditors[i].getValue():$('sql'+i).value;}
+function initMonacoEditors(){
+ const makeFallback=()=>{
+  for(let i=0;i<sqlTasks.length;i++){
+   if(sqlEditors[i])continue;
+   const host=$('sqlEditor'+i);if(!host)continue;
+   const ta=document.createElement('textarea');ta.className='sql-fallback';ta.spellcheck=false;ta.placeholder='-- Write your SQL statement here';host.replaceChildren(ta);
+   $('editorStatus'+i).textContent='Fallback editor';
+   sqlEditors[i]={getValue:()=>ta.value,setValue:v=>{ta.value=v},focus:()=>ta.focus(),layout:()=>{}};
+  }
+ };
+ if(!window.require){makeFallback();return;}
+ try{
+  require.config({paths:{vs:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs'}});
+  window.MonacoEnvironment={getWorkerUrl:function(){return 'data:text/javascript;charset=utf-8,'+encodeURIComponent("self.MonacoEnvironment={baseUrl:'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/'};importScripts('https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/base/worker/workerMain.js');");}};
+  require(['vs/editor/editor.main'],function(){
+   monaco.editor.defineTheme('im-vscode-dark',{base:'vs-dark',inherit:true,rules:[
+    {token:'keyword',foreground:'569CD6',fontStyle:'bold'},{token:'string',foreground:'CE9178'},
+    {token:'number',foreground:'B5CEA8'},{token:'comment',foreground:'6A9955',fontStyle:'italic'},
+    {token:'operator',foreground:'D4D4D4'}
+   ],colors:{'editor.background':'#1E1E1E','editor.foreground':'#D4D4D4','editorLineNumber.foreground':'#858585','editorLineNumber.activeForeground':'#C6C6C6','editorCursor.foreground':'#FFFFFF','editor.selectionBackground':'#264F78','editor.lineHighlightBackground':'#252526'}});
+   for(let i=0;i<sqlTasks.length;i++){
+    const host=$('sqlEditor'+i);if(!host)continue;
+    const ed=monaco.editor.create(host,{value:'',language:'sql',theme:'im-vscode-dark',automaticLayout:true,
+     minimap:{enabled:false},fontFamily:"Consolas, 'Courier New', monospace",fontSize:13,lineNumbers:'on',
+     roundedSelection:false,scrollBeyondLastLine:false,wordWrap:'on',tabSize:2,insertSpaces:true,
+     suggestOnTriggerCharacters:true,quickSuggestions:true,formatOnPaste:false,formatOnType:false,
+     scrollbar:{verticalScrollbarSize:10,horizontalScrollbarSize:10}});
+    sqlEditors[i]=ed;$('editorStatus'+i).textContent='Monaco Editor';
+   }
+  },function(){makeFallback();});
+ }catch(e){makeFallback();}
+}
+function sqlValue(i){return sqlEditors[i]?sqlEditors[i].getValue():'';}
 function normalizeSQL(v){return v.toLowerCase().replace(/--.*$/gm,'').replace(/\s+/g,' ').replace(/\s*([(),;=<>])\s*/g,'$1').trim().replace(/;?$/,';');}
 function checkSQL(i){
- const user=normalizeSQL(sqlValue(i)),expected=normalizeSQL(sqlTasks[i][2].replaceAll('\\\\n','\n').replaceAll("\\\\'","'"));
+ const user=normalizeSQL(sqlValue(i)),expected=normalizeSQL(sqlTasks[i][2]);
  const ok=user===expected;
- showFeedback('sqlFeedback'+i,ok?'Correct! Your SQL statement matches the expected syntax.':'Not quite. Check the SQL keywords, table/column names, conditions, parentheses, commas, and semicolon. You can reveal the sample answer after another attempt.',ok);
+ showFeedback('sqlFeedback'+i,ok?'Correct! Your SQL statement matches the expected syntax.':'Not quite. Check the SQL keywords, table/column names, data types, conditions, parentheses, commas, and semicolon.',ok);
 }
-function revealSQL(i){$('sqlAns'+i).textContent=sqlTasks[i][2].replaceAll('\\\\n','\n').replaceAll("\\\\'","'");$('sqlAns'+i).style.display='block';}
-function clearSQL(i){if(sqlEditors[i])sqlEditors[i].setValue('');else $('sql'+i).value='';$('sqlAns'+i).style.display='none';$('sqlFeedback'+i).style.display='none';}
+function revealSQL(i){$('sqlAns'+i).textContent=sqlTasks[i][2];$('sqlAns'+i).style.display='block';}
+function clearSQL(i){if(sqlEditors[i])sqlEditors[i].setValue('');$('sqlAns'+i).style.display='none';$('sqlFeedback'+i).style.display='none';}
 initEer();loadNorm();renderSQL();
 </script>
 </body></html>
