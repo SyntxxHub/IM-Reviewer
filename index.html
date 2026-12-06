@@ -50,12 +50,12 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 </head>
 <body>
 <header><div class="wrap">
-<div class="kicker">Study guide + practice quiz</div>
+<div class="kicker">Study guide + written exercises</div>
 <h1>Information Management Reviewer</h1>
 <p class="subtitle">EERD to Relational Model • Normalization • Written SQL Syntax</p>
 <nav>
 <button class="tab active" data-tab="study">Study Guide</button>
-<button class="tab" data-tab="quiz">Practice Quiz</button>
+<button class="tab" data-tab="written">Written Practice</button>
 <button class="tab" data-tab="tips">Exam Tips</button>
 </nav>
 </div></header>
@@ -178,23 +178,69 @@ DROP COLUMN Email;</pre>
 <div class="callout"><b>Syntax checklist:</b> Check parentheses, commas, quotation marks, semicolons, table/column names, and SQL keywords. Text values use single quotation marks, for example <code>'Edward'</code>.</div>
 </div>
 </section>
-<section id="quiz" class="hidden">
-<div class="panel">
-<h2>Practice Quiz</h2>
-<p class="muted">25 questions • Multiple choice, True/False, and Identification. Questions and multiple-choice options are shuffled when the quiz starts or restarts.</p>
-<div class="qtop"><span id="qcount">Question 1 of 25</span><span id="qtype">Multiple Choice</span></div>
-<div class="progress-wrap"><div class="progress" id="progress"></div></div>
-<div class="question" id="question"></div>
-<div id="answerArea"></div>
-<div id="feedback" class="feedback hidden"></div>
-<div class="actions">
-<button class="primary" id="checkBtn">Check answer</button>
-<button class="primary hidden" id="nextBtn">Next question</button>
-<button class="secondary" id="restartBtn">Restart quiz</button>
+<section id="written" class="hidden">
+<div class="panel"><h2>Written Practice</h2><p class="muted">Write complete answers as you would on an actual written exam. This is not a multiple-choice quiz. Attempt each activity first, then reveal the sample answer to check your work.</p></div>
+<div class="panel"><h2>Activity 1 — EERD to Relational Model</h2>
+<h3>A. One-to-Many (1:M)</h3><p>A department has many employees. Each employee belongs to one department. Convert this relationship into relational tables and mark the PK and FK.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('ea')">Show sample answer</button><div id="ea" class="feedback hidden"><pre>DEPARTMENT(DepartmentID PK, DepartmentName)
+EMPLOYEE(EmployeeID PK, EmployeeName, DepartmentID FK)
+
+EMPLOYEE.DepartmentID references DEPARTMENT.DepartmentID</pre>The foreign key is placed on the many side.</div>
+<h3>B. Many-to-Many (M:N)</h3><p>A student can enroll in many courses, and a course can have many students. Convert the relationship into tables. Include EnrollmentDate.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('eb')">Show sample answer</button><div id="eb" class="feedback hidden"><pre>STUDENT(StudentID PK, StudentName)
+COURSE(CourseID PK, CourseName)
+ENROLLMENT(StudentID PK/FK, CourseID PK/FK, EnrollmentDate)
+
+Composite PK: (StudentID, CourseID)</pre>Use an associative table to resolve an M:N relationship.</div>
+<h3>C. Multivalued Attribute</h3><p>A customer can have multiple contact numbers. Convert this into relational tables.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('ec')">Show sample answer</button><div id="ec" class="feedback hidden"><pre>CUSTOMER(CustomerID PK, CustomerName)
+CUSTOMER_CONTACT(CustomerID PK/FK, ContactNumber PK)</pre>The multivalued attribute is stored in a separate table.</div>
 </div>
+<div class="panel"><h2>Activity 2 — Normalization (1NF, 2NF, 3NF)</h2><p><b>Based on the uploaded NORMALIZATION ACTIVITY.</b> The given table contains OrderID, CustomerID, CustomerName, ProductID, ProductName, SupplierName, OrderDate, Quantity, and TotalPrice. The exercise underlines OrderID and ProductID as the composite key.</p>
+<h3>Given table</h3><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th style="border:1px solid #555;padding:6px">OrderID</th><th style="border:1px solid #555;padding:6px">CustomerID</th><th style="border:1px solid #555;padding:6px">CustomerName</th><th style="border:1px solid #555;padding:6px">ProductID</th><th style="border:1px solid #555;padding:6px">ProductName</th><th style="border:1px solid #555;padding:6px">SupplierName</th><th style="border:1px solid #555;padding:6px">OrderDate</th><th style="border:1px solid #555;padding:6px">Quantity</th><th style="border:1px solid #555;padding:6px">TotalPrice</th></tr></thead><tbody>
+<tr><td style="border:1px solid #555;padding:6px">01</td><td style="border:1px solid #555;padding:6px">101</td><td style="border:1px solid #555;padding:6px">Glenn</td><td style="border:1px solid #555;padding:6px">P021</td><td style="border:1px solid #555;padding:6px">Laptop</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-10</td><td style="border:1px solid #555;padding:6px">2</td><td style="border:1px solid #555;padding:6px">2000</td></tr>
+<tr><td style="border:1px solid #555;padding:6px">02</td><td style="border:1px solid #555;padding:6px">102</td><td style="border:1px solid #555;padding:6px">Ailene</td><td style="border:1px solid #555;padding:6px">P022</td><td style="border:1px solid #555;padding:6px">Mouse</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-10</td><td style="border:1px solid #555;padding:6px">1</td><td style="border:1px solid #555;padding:6px">50</td></tr>
+<tr><td style="border:1px solid #555;padding:6px">03</td><td style="border:1px solid #555;padding:6px">103</td><td style="border:1px solid #555;padding:6px">Glydel</td><td style="border:1px solid #555;padding:6px">P023</td><td style="border:1px solid #555;padding:6px">Laptop</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-11</td><td style="border:1px solid #555;padding:6px">1</td><td style="border:1px solid #555;padding:6px">1000</td></tr>
+<tr><td style="border:1px solid #555;padding:6px">04</td><td style="border:1px solid #555;padding:6px">104</td><td style="border:1px solid #555;padding:6px">Jeleen</td><td style="border:1px solid #555;padding:6px">P024</td><td style="border:1px solid #555;padding:6px">Phone</td><td style="border:1px solid #555;padding:6px">MobilePlus</td><td style="border:1px solid #555;padding:6px">2024-09-12</td><td style="border:1px solid #555;padding:6px">3</td><td style="border:1px solid #555;padding:6px">1500</td></tr>
+<tr><td style="border:1px solid #555;padding:6px">05</td><td style="border:1px solid #555;padding:6px">105</td><td style="border:1px solid #555;padding:6px">Arjonel</td><td style="border:1px solid #555;padding:6px">P025</td><td style="border:1px solid #555;padding:6px">Mouse</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-12</td><td style="border:1px solid #555;padding:6px">5</td><td style="border:1px solid #555;padding:6px">250</td></tr>
+</tbody></table></div>
+<p class="muted">Instruction in the source activity: transform the given table into 1NF, 2NF, and 3NF.</p>
+<h3>Write your 1NF result</h3><p>Show the relation after checking atomic values and repeating groups.</p><textarea rows="5" placeholder="Write your 1NF table and identify its primary key..."></textarea><button class="secondary" onclick="toggleAnswer('n1')">Show guide</button><div id="n1" class="feedback hidden">The supplied rows already contain one value per cell. Keep the relation in 1NF and identify the composite key shown in the exercise: (OrderID, ProductID).</div>
+<h3>Write your 2NF decomposition</h3><p>Remove partial dependencies on only part of the composite key. Write each resulting table and mark PK/FK.</p><textarea rows="7" placeholder="Write your 2NF tables..."></textarea><button class="secondary" onclick="toggleAnswer('n2')">Show sample decomposition</button><div id="n2" class="feedback hidden"><pre>ORDERS(OrderID PK, CustomerID, CustomerName, OrderDate)
+PRODUCTS(ProductID PK, ProductName, SupplierName)
+ORDER_DETAILS(OrderID PK/FK, ProductID PK/FK, Quantity, TotalPrice)</pre>Order-level attributes depend on OrderID; product-level attributes depend on ProductID; Quantity and TotalPrice depend on the combined key.</div>
+<h3>Write your 3NF decomposition</h3><p>Remove transitive dependencies. Write the final tables and mark all PK/FK fields.</p><textarea rows="8" placeholder="Write your final 3NF tables..."></textarea><button class="secondary" onclick="toggleAnswer('n3')">Show sample decomposition</button><div id="n3" class="feedback hidden"><pre>CUSTOMERS(CustomerID PK, CustomerName)
+ORDERS(OrderID PK, CustomerID FK, OrderDate)
+PRODUCTS(ProductID PK, ProductName, SupplierName)
+ORDER_DETAILS(OrderID PK/FK, ProductID PK/FK, Quantity, TotalPrice)</pre>This sample assumes CustomerID → CustomerName, OrderID → CustomerID and OrderDate, ProductID → ProductName and SupplierName, and (OrderID, ProductID) → Quantity and TotalPrice. CustomerName is separated because it depends on CustomerID rather than directly on OrderID. Follow any additional dependency rules your instructor gave.</div>
 </div>
-<div id="result" class="panel hidden"></div>
-</section>
+<div class="panel"><h2>Activity 3 — Write the SQL Syntax</h2><p>Write the complete SQL statement for each task. Pay attention to parentheses, commas, quotation marks, semicolons, and SQL keywords.</p>
+<h3>A. CREATE TABLE</h3><p>Create Students(StudentID INT primary key, StudentName VARCHAR(100), Age INT).</p><textarea rows="4" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s1')">Show syntax</button><div id="s1" class="feedback hidden"><pre>CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100),
+    Age INT
+);</pre></div>
+<h3>B. FOREIGN KEY</h3><p>Create Enrollments with EnrollmentID as PK and StudentID as FK referencing Students(StudentID).</p><textarea rows="5" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s2')">Show syntax</button><div id="s2" class="feedback hidden"><pre>CREATE TABLE Enrollments (
+    EnrollmentID INT PRIMARY KEY,
+    StudentID INT,
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)
+);</pre></div>
+<h3>C. UPDATE</h3><p>Change the age to 20 for the student whose StudentID is 1.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s3')">Show syntax</button><div id="s3" class="feedback hidden"><pre>UPDATE Students
+SET Age = 20
+WHERE StudentID = 1;</pre></div>
+<h3>D. DELETE</h3><p>Delete the student whose StudentID is 1.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s4')">Show syntax</button><div id="s4" class="feedback hidden"><pre>DELETE FROM Students
+WHERE StudentID = 1;</pre></div>
+<h3>E. SELECT with WHERE</h3><p>Display StudentName and Age for students aged 18 or older.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s5')">Show syntax</button><div id="s5" class="feedback hidden"><pre>SELECT StudentName, Age
+FROM Students
+WHERE Age >= 18;</pre></div>
+<h3>F. LIKE</h3><p>Display all students whose name starts with A.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s6')">Show syntax</button><div id="s6" class="feedback hidden"><pre>SELECT *
+FROM Students
+WHERE StudentName LIKE 'A%';</pre></div>
+<h3>G. CREATE VIEW</h3><p>Create AdultStudents showing StudentID and StudentName for students aged 18 or older.</p><textarea rows="4" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s7')">Show syntax</button><div id="s7" class="feedback hidden"><pre>CREATE VIEW AdultStudents AS
+SELECT StudentID, StudentName
+FROM Students
+WHERE Age >= 18;</pre></div>
+<h3>H. ALTER TABLE</h3><p>Add Email VARCHAR(100) to Students.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s8')">Show syntax</button><div id="s8" class="feedback hidden"><pre>ALTER TABLE Students
+ADD Email VARCHAR(100);</pre></div>
+</div></section>
+
 <section id="tips" class="hidden">
 <div class="panel"><h2>Exam Tips</h2>
 <ul>
@@ -253,7 +299,8 @@ else{let selected=document.querySelector('input[name="answer"]:checked');if(!sel
 if(correct)score++;answered=true;results.push({q,correct,chosen});$("feedback").textContent=(correct?"Correct! ":"Not quite. ")+q.e;$("feedback").className="feedback "+(correct?"good":"bad");$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===quiz.length-1?"See results":"Next question";if(q.type==="id")$("typedAnswer").disabled=true}
 function next(){if(index<quiz.length-1){index++;render()}else showResults()}
 function showResults(){$("progress").style.width="100%";$("quiz").querySelector(".panel").classList.add("hidden");let r=$("result");r.classList.remove("hidden");let pct=Math.round(score/quiz.length*100);r.innerHTML=`<h2>Quiz complete!</h2><div class="score">${score}/${quiz.length}</div><p>${pct}% correct</p><p class="muted">Review the explanations below, then restart to get a new question order.</p><div class="progress-wrap"><div class="progress" style="width:${pct}%"></div></div><h3>Answer review</h3>`;results.forEach((x,i)=>{let d=document.createElement("div");d.className="review-item";let p=document.createElement("p");p.innerHTML=`<b>${i+1}. ${x.q.q}</b>`;let a=document.createElement("p");a.textContent=(x.correct?"✓ Correct":"✗ Incorrect")+" — "+(x.q.type==="id"?x.q.answers[0]:x.q.type==="tf"?x.q.a[x.q.c]:x.q.a[x.q.c]);let e=document.createElement("p");e.className="muted";e.textContent=x.q.e;d.append(p,a,e);r.appendChild(d)});let b=document.createElement("button");b.className="primary";b.textContent="Retake quiz";b.onclick=startQuiz;r.appendChild(b)}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["study","quiz","tips"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="quiz"&&!quiz.length)startQuiz()}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["study","written","tips"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));}));
 $("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",startQuiz);
+function toggleAnswer(id){document.getElementById(id).classList.toggle('hidden')}
 </script>
 </body></html>
