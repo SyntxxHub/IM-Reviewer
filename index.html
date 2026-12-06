@@ -96,6 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
  <span class="pill">1NF: atomic values</span><span class="pill">2NF: no partial dependencies</span><span class="pill">3NF: no transitive dependencies</span></div>
  <div class="panel">
   <div class="row between"><h3>Choose an exercise</h3><select id="normSelect" style="max-width:340px" onchange="loadNorm()"><option value="guided">Guided practice — Order details</option><option value="worksheet">Class worksheet — Orders</option></select></div>
+  <div class="field"><label for="normStage">Normalization stage</label><select id="normStage" onchange="loadNorm()"><option value="1">First Normal Form (1NF)</option><option value="2">Second Normal Form (2NF)</option><option value="3">Third Normal Form (3NF)</option></select></div>
   <div class="notice" id="normFD"></div>
   <div class="row"><button class="primary" onclick="addRelation()">+ Add relation</button><button onclick="resetNorm()">Reset</button><button onclick="checkNorm()">Check decomposition</button><button onclick="showNormSample()">Show sample layout</button></div>
   <p class="small">Drag an attribute chip into a relation box. On touch devices, you can tap a chip and then tap a relation box. Choose a key type for each attribute. Rename relation boxes or remove them as needed.</p>
@@ -112,6 +113,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </section>
 </main>
 <footer>Information Management • Interactive study practice</footer>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<style>
+.CodeMirror{height:190px;border:1px solid #333;border-radius:7px;font:13px/1.55 Consolas,Monaco,'Courier New',monospace;background:#1e1e1e;color:#d4d4d4}
+.CodeMirror-gutters{background:#252526;border-right:1px solid #383838}.CodeMirror-linenumber{color:#858585}.CodeMirror-cursor{border-left:2px solid #fff}
+.sql-card{background:#fff}.editor-label{display:flex;justify-content:space-between;align-items:center;background:#252526;color:#ccc;border-radius:7px 7px 0 0;padding:7px 11px;font:12px Consolas,monospace}.editor-shell{border:1px solid #333;border-radius:7px;overflow:hidden;background:#1e1e1e}
+</style>
 <script>
 const $=id=>document.getElementById(id);
 function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
@@ -136,52 +146,128 @@ function moveEer(d){eerIndex=(eerIndex+d+eerExercises.length)%eerExercises.lengt
 function connectEer(){let opts=eerTables.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('eerConnect').style.display='block';$('eerConnect').innerHTML=`<div class="row"><label>From <select id="fromT">${opts}</select></label><label>To <select id="toT">${opts}</select></label><button class="primary" onclick="saveConnection()">Add connection</button></div><div id="connections"></div>`;}
 let eerLinks=[];
 function saveConnection(){let a=+$('fromT').value,b=+$('toT').value;if(a===b){alert('Choose two different tables.');return;}eerLinks.push([a,b]);$('connections').innerHTML=eerLinks.map(([x,y])=>`<div class="rel-chip">${eerTables.find(t=>t.id===x)?.name||'?'} → ${eerTables.find(t=>t.id===y)?.name||'?'}</div>`).join('');}
-function checkEer(){let msg='';let all=eerTables.flatMap(t=>t.attrs.map(a=>a.role));if(!eerTables.length)msg='Add at least one relation.';else if(!all.includes('PK')&&!all.includes('PK/FK'))msg='Check that your model includes the required primary key(s).';else if(eerExercises[eerIndex].title.includes('many-to-many')&&!eerTables.some(t=>t.attrs.filter(a=>a.role==='PK/FK').length>=2))msg='For an M:N relationship, add an associative table with both participating keys marked PK/FK.';else msg='Your workspace has tables and key labels. Compare the table names, attributes, and key placement with the mapping rules and sample solution. This basic check cannot fully grade every possible valid mapping.';showFeedback('eerFeedback',msg,!msg.startsWith('Add')&&!msg.startsWith('Check')&&!msg.startsWith('For'));}
+function normName(v){return String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function checkEer(){
+ const expected=[
+  [{n:'CUSTOMER',a:[['CustomerID','PK'],['CustomerName','Field'],['Street','Field'],['City','Field'],['PostalCode','Field']]}],
+  [{n:'DEPARTMENT',a:[['DepartmentID','PK'],['DepartmentName','Field']]},{n:'EMPLOYEE',a:[['EmployeeID','PK'],['EmployeeName','Field'],['DepartmentID','FK']]}],
+  [{n:'STUDENT',a:[['StudentID','PK'],['StudentName','Field']]},{n:'COURSE',a:[['CourseID','PK'],['CourseName','Field']]},{n:'ENROLLMENT',a:[['StudentID','PK/FK'],['CourseID','PK/FK']]}],
+  [{n:'CUSTOMER',a:[['CustomerID','PK'],['CustomerName','Field']]},{n:'CUSTOMER_PHONE',a:[['CustomerID','PK/FK'],['PhoneNumber','PK']]}],
+  [{n:'EMPLOYEE',a:[['EmployeeID','PK'],['EmployeeName','Field']]},{n:'DEPENDENT',a:[['EmployeeID','PK/FK'],['DependentName','PK'],['BirthDate','Field']]}],
+  [{n:'PERSON',a:[['PersonID','PK'],['PersonName','Field']]},{n:'PASSPORT',a:[['PassportNo','PK'],['IssueDate','Field'],['PersonID','FK']]}]
+ ][eerIndex];
+ let errors=[];
+ if(eerTables.length!==expected.length)errors.push(`Expected ${expected.length} table(s), but you created ${eerTables.length}.`);
+ expected.forEach(exp=>{
+  let table=eerTables.find(t=>normName(t.name)===normName(exp.n));
+  if(!table){errors.push(`Missing table: ${exp.n}.`);return;}
+  exp.a.forEach(([name,role])=>{
+   let got=table.attrs.find(a=>normName(a.name)===normName(name));
+   if(!got)errors.push(`${exp.n}: missing attribute ${name}.`);
+   else if(got.role!==role)errors.push(`${exp.n}.${name}: expected ${role}, but marked ${got.role}.`);
+  });
+  table.attrs.forEach(a=>{if(!exp.a.some(([n])=>normName(n)===normName(a.name)))errors.push(`${exp.n}: unexpected attribute ${a.name}.`);});
+ });
+ eerTables.forEach(t=>{if(!expected.some(e=>normName(e.n)===normName(t.name)))errors.push(`Unexpected table: ${t.name}.`);});
+ if(eerIndex===5 && !errors.length)errors.push('Your mapping matches one valid placement of the 1:1 foreign key. A UNIQUE constraint should also be added to enforce the 1:1 rule.');
+ showFeedback('eerFeedback',errors.length?'Not quite yet:\\n• '+errors.join('\\n• '):'Correct! Your table names, attributes, and PK/FK placements match the expected mapping for this exercise.',!errors.length);
+}
 function revealEer(){$('eerSample').textContent=eerExercises[eerIndex].sample;$('eerSample').style.display='block';}
 function showFeedback(id,msg,good){$(id).textContent=msg;$(id).className='feedback '+(good?'good':'bad');$(id).style.display='block';}
-function showNormSample(){let s=$('normSelect').value==='worksheet'?'The uploaded class worksheet shows these layouts:\n\n1NF: OrderID, OrderDate, CustomerID, CustomerName, ProductID, ProductName, SupplierName, Quantity, TotalPrice\n\n2NF:\nOrder Line(OrderID, ProductID, Quantity, TotalPrice)\nProduct Details(ProductID, ProductName, SupplierName)\nOrder Details(OrderID, OrderDate, CustomerID, CustomerName)\n\n3NF (as printed in the worksheet):\nOrderID, CustomerID, Quantity, TotalPrice\nCustomer(CustomerID, CustomerName)\n\nNote: The worksheet does not show a complete product relation in its 3NF section or list the functional dependencies. This is a transcription of the provided layout, not a claim that the printed decomposition is complete.' :'ORDER(OrderID PK, CustomerID FK, OrderDate)\nCUSTOMER(CustomerID PK, CustomerName)\nORDER_LINE(OrderID PK/FK, ProductID PK/FK, Quantity)\nPRODUCT(ProductID PK, ProductName, SupplierID FK)\nSUPPLIER(SupplierID PK, SupplierName)\n\nFor this guided exercise, use the dependencies shown above the builder. This is a practice example, separate from the class worksheet.';$('normSample').textContent=s;$('normSample').style.display='block';}
+
 let normData=[],relations=[],relId=0,selectedChip=null;
-const guidedAttrs=['OrderID','OrderDate','CustomerID','CustomerName','ProductID','ProductName','SupplierID','SupplierName','Quantity'];
-const worksheetAttrs=['OrderID','CustomerID','CustomerName','ProductID','ProductName','SupplierName','OrderDate','Quantity','TotalPrice'];
-function loadNorm(){let w=$('normSelect').value==='worksheet';normData=(w?worksheetAttrs:guidedAttrs).map(x=>({name:x,placed:false}));relations=[];relId=0;selectedChip=null;$('normFD').textContent=w?'Source worksheet: the supplied PDF gives a single order/product table and sample 1NF, 2NF, and 3NF layouts. Functional dependencies are not explicitly listed in the PDF.':'Guided practice dependencies: OrderID → OrderDate, CustomerID; CustomerID → CustomerName; ProductID → ProductName, SupplierID; SupplierID → SupplierName; (OrderID, ProductID) → Quantity. Build relations that remove partial and transitive dependencies.';addRelation('RELATION_1');drawNorm();}
+const worksheetAll=['OrderID','OrderDate','CustomerID','CustomerName','ProductID','ProductName','SupplierName','Quantity','TotalPrice'];
+const guidedAll=['OrderID','OrderDate','CustomerID','CustomerName','ProductID','ProductName','SupplierID','SupplierName','Quantity'];
+function expectedNorm(){
+ const stage=+$('normStage').value,w=$('normSelect').value==='worksheet';
+ if(w){
+  if(stage===1)return [{n:'ORDER_PRODUCT',a:[['OrderID','PK'],['OrderDate','Field'],['CustomerID','Field'],['CustomerName','Field'],['ProductID','PK'],['ProductName','Field'],['SupplierName','Field'],['Quantity','Field'],['TotalPrice','Field']]}];
+  if(stage===2)return [{n:'ORDER_LINE',a:[['OrderID','PK'],['ProductID','PK'],['Quantity','Field'],['TotalPrice','Field']]},{n:'PRODUCT_DETAILS',a:[['ProductID','PK'],['ProductName','Field'],['SupplierName','Field']]},{n:'ORDER_DETAILS',a:[['OrderID','PK'],['OrderDate','Field'],['CustomerID','Field'],['CustomerName','Field']]}];
+  return [{n:'ORDER_LINE',a:[['OrderID','PK'],['CustomerID','Field'],['Quantity','Field'],['TotalPrice','Field']]},{n:'CUSTOMER',a:[['CustomerID','PK'],['CustomerName','Field']]}];
+ }
+ if(stage===1)return [{n:'ORDER_DETAILS',a:[['OrderID','PK'],['OrderDate','Field'],['CustomerID','Field'],['CustomerName','Field'],['ProductID','PK'],['ProductName','Field'],['SupplierID','Field'],['SupplierName','Field'],['Quantity','Field']]}];
+ if(stage===2)return [{n:'ORDER_DETAILS',a:[['OrderID','PK'],['OrderDate','Field'],['CustomerID','Field'],['CustomerName','Field']]},{n:'PRODUCT_DETAILS',a:[['ProductID','PK'],['ProductName','Field'],['SupplierID','Field'],['SupplierName','Field']]},{n:'ORDER_LINE',a:[['OrderID','PK/FK'],['ProductID','PK/FK'],['Quantity','Field']]}];
+ return [{n:'ORDER_DETAILS',a:[['OrderID','PK'],['OrderDate','Field'],['CustomerID','FK']]},{n:'CUSTOMER',a:[['CustomerID','PK'],['CustomerName','Field']]},{n:'PRODUCT_DETAILS',a:[['ProductID','PK'],['ProductName','Field'],['SupplierID','FK']]},{n:'SUPPLIER',a:[['SupplierID','PK'],['SupplierName','Field']]},{n:'ORDER_LINE',a:[['OrderID','PK/FK'],['ProductID','PK/FK'],['Quantity','Field']]}];
+}
+function loadNorm(){
+ const names=$('normSelect').value==='worksheet'?(+$('normStage').value===3?['OrderID','CustomerID','Quantity','TotalPrice','CustomerName']:worksheetAll):guidedAll;
+ normData=names.map(name=>({name,placed:false}));relations=[];relId=0;selectedChip=null;
+ const stage=$('normStage').value;
+ $('normFD').textContent=$('normSelect').value==='worksheet'
+ ?`Class worksheet • ${stage}NF. Build the layout printed in your handout. The PDF gives table layouts but does not list a complete set of functional dependencies.`
+ :`Guided practice • ${stage}NF. Dependencies: OrderID → OrderDate, CustomerID; CustomerID → CustomerName; ProductID → ProductName, SupplierID; SupplierID → SupplierName; (OrderID, ProductID) → Quantity.`;
+ addRelation('RELATION_1');$('normFeedback').style.display='none';$('normSample').style.display='none';
+}
 function addRelation(name){relations.push({id:++relId,name:name||'RELATION_'+relId,attrs:[]});drawNorm();}
-function drawNorm(){let bank=$('attributeBank');bank.innerHTML='';normData.filter(a=>!a.placed).forEach(a=>{let c=document.createElement('span');c.className='chip';c.textContent=a.name;c.draggable=true;c.onclick=()=>{selectedChip=a.name;document.querySelectorAll('.chip').forEach(x=>x.style.outline='');c.style.outline='2px solid #673ab7';};c.ondragstart=e=>e.dataTransfer.setData('text/plain',a.name);bank.append(c);});
-let area=$('relations');area.innerHTML='';relations.forEach(r=>{let box=document.createElement('div');box.className='relation';box.innerHTML=`<input value="${esc(r.name)}" aria-label="Relation name"><div class="dropzone"></div><button class="smallbtn">Remove relation</button>`;box.querySelector('input').oninput=e=>r.name=e.target.value;let dz=box.querySelector('.dropzone');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');placeAttr(e.dataTransfer.getData('text/plain'),r.id);};dz.onclick=()=>{if(selectedChip){placeAttr(selectedChip,r.id);selectedChip=null;}};r.attrs.forEach((a,i)=>{let p=document.createElement('div');p.className='placed';p.innerHTML=`<span>${esc(a.name)}</span><select><option>Field</option><option>PK</option><option>FK</option><option>PK/FK</option></select><button>×</button>`;p.querySelector('select').value=a.role;p.querySelector('select').onchange=e=>a.role=e.target.value;p.querySelector('button').onclick=()=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false;r.attrs.splice(i,1);drawNorm();};dz.append(p);});box.querySelector('.smallbtn').onclick=()=>{r.attrs.forEach(a=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false;});relations=relations.filter(x=>x.id!==r.id);drawNorm();};area.append(box);});}
-function placeAttr(name,id){let a=normData.find(x=>x.name===name),r=relations.find(x=>x.id===id);if(!a||!r||a.placed)return;a.placed=true;r.attrs.push({name,role:'Field'});$('normFeedback').style.display='none';$('normSample').style.display='none';drawNorm();}
-function resetNorm(){loadNorm();$('normFeedback').style.display='none';$('normSample').style.display='none';}
-function checkNorm(){let missing=normData.filter(a=>!a.placed).map(a=>a.name),empty=relations.filter(r=>!r.attrs.length);let all=relations.flatMap(r=>r.attrs);let keys=all.filter(a=>a.role==='PK'||a.role==='PK/FK');let msg;if(missing.length)msg='Not finished. Still in Available attributes: '+missing.join(', ');else if(empty.length)msg='Remove empty relation boxes or add attributes to them.';else if(!keys.length)msg='All attributes are placed, but no primary key has been marked. Mark the appropriate primary key(s).';else msg='All attributes have been assigned and at least one primary key is marked. Now verify that your decomposition follows the dependencies and normal form rules. For the class worksheet, use the sample layout as a reference because dependencies are not specified.';showFeedback('normFeedback',msg,!missing.length&&!empty.length&&keys.length>0);}
+function drawNorm(){
+ const bank=$('attributeBank');bank.innerHTML='';
+ normData.filter(a=>!a.placed).forEach(a=>{let c=document.createElement('span');c.className='chip';c.textContent=a.name;c.draggable=true;c.onclick=()=>{selectedChip=a.name;document.querySelectorAll('.chip').forEach(x=>x.style.outline='');c.style.outline='2px solid #673ab7';};c.ondragstart=e=>e.dataTransfer.setData('text/plain',a.name);bank.append(c);});
+ const area=$('relations');area.innerHTML='';
+ relations.forEach(r=>{
+  let box=document.createElement('div');box.className='relation';box.innerHTML=`<input value="${esc(r.name)}" aria-label="Relation name"><div class="dropzone"></div><button class="smallbtn">Remove relation</button>`;
+  box.querySelector('input').oninput=e=>r.name=e.target.value;let dz=box.querySelector('.dropzone');
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');placeAttr(e.dataTransfer.getData('text/plain'),r.id)};
+  dz.onclick=()=>{if(selectedChip){placeAttr(selectedChip,r.id);selectedChip=null}};
+  r.attrs.forEach((a,i)=>{let item=document.createElement('div');item.className='placed';item.innerHTML=`<span>${esc(a.name)}</span><select><option>Field</option><option>PK</option><option>FK</option><option>PK/FK</option></select><button>×</button>`;
+   item.querySelector('select').value=a.role;item.querySelector('select').onchange=e=>a.role=e.target.value;
+   item.querySelector('button').onclick=()=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false;r.attrs.splice(i,1);drawNorm()};dz.append(item)});
+  box.querySelector('.smallbtn').onclick=()=>{r.attrs.forEach(a=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false});relations=relations.filter(x=>x.id!==r.id);drawNorm()};
+  area.append(box);
+ });
+}
+function placeAttr(name,id){let a=normData.find(x=>x.name===name),r=relations.find(x=>x.id===id);if(!a||!r||a.placed)return;a.placed=true;r.attrs.push({name,role:'Field'});$('normFeedback').style.display='none';$('normSample').style.display='none';drawNorm()}
+function resetNorm(){loadNorm()}
+function checkNorm(){
+ const exp=expectedNorm(),errors=[],missing=normData.filter(a=>!a.placed).map(a=>a.name),used=relations.filter(r=>r.attrs.length);
+ if(missing.length)errors.push('Unassigned attributes: '+missing.join(', ')+'.');
+ if(used.length!==exp.length)errors.push(`Expected ${exp.length} non-empty relation box(es), but found ${used.length}.`);
+ exp.forEach(e=>{let r=relations.find(x=>normName(x.name)===normName(e.n));if(!r){errors.push('Missing relation: '+e.n+'.');return}
+  e.a.forEach(([name,role])=>{let a=r.attrs.find(x=>normName(x.name)===normName(name));if(!a)errors.push(e.n+': missing '+name+'.');else if(a.role!==role)errors.push(e.n+'.'+name+': expected '+role+', marked '+a.role+'.')});
+  r.attrs.forEach(a=>{if(!e.a.some(([n])=>normName(n)===normName(a.name)))errors.push(e.n+': unexpected attribute '+a.name+'.')});
+ });
+ used.forEach(r=>{if(!exp.some(e=>normName(e.n)===normName(r.name)))errors.push('Unexpected relation: '+r.name+'.')});
+ showFeedback('normFeedback',errors.length?'Not correct yet:\n• '+errors.join('\n• '):'Correct! Your relation names, attribute placement, and key labels match the selected '+$('normStage').value+'NF layout.',!errors.length);
+}
+function showNormSample(){
+ const exp=expectedNorm();
+ const out=exp.map(r=>r.n+'('+r.a.map(a=>a[0]+' '+a[1]).join(', ')+')').join('\n');
+ let note=$('normSelect').value==='worksheet'?'\\n\\nBased on the layout printed in your class worksheet. Its 3NF page shows only the Order/Customer boxes; it does not show a full Product table.':'\\n\\nGuided practice sample decomposition using the stated functional dependencies.';
+ $('normSample').textContent=out+note;$('normSample').style.display='block';
+}
+
 const sqlTasks=[
-['CREATE TABLE','Create a table named Student with StudentID as an integer primary key, StudentName as VARCHAR(100), and Age as INT.',`CREATE TABLE Student (
-  StudentID INT PRIMARY KEY,
-  StudentName VARCHAR(100),
-  Age INT
-);`],
-['FOREIGN KEY','Create an Enrollment table with EnrollmentID as the primary key, StudentID as an integer, and a foreign key referencing Student(StudentID).',`CREATE TABLE Enrollment (
-  EnrollmentID INT PRIMARY KEY,
-  StudentID INT,
-  FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
-);`],
-['UPDATE','Change the Age to 20 for the student whose StudentID is 101.',`UPDATE Student
-SET Age = 20
-WHERE StudentID = 101;`],
-['DELETE','Delete the student record whose StudentID is 101.',`DELETE FROM Student
-WHERE StudentID = 101;`],
-['SELECT with WHERE','Display StudentName and Age for students whose Age is greater than 18.',`SELECT StudentName, Age
-FROM Student
-WHERE Age > 18;`],
-['LIKE','Display all students whose StudentName starts with the letter A.',`SELECT *
-FROM Student
-WHERE StudentName LIKE 'A%';`],
-['CREATE VIEW','Create a view named AdultStudents showing StudentID and StudentName for students whose Age is at least 18.',`CREATE VIEW AdultStudents AS
-SELECT StudentID, StudentName
-FROM Student
-WHERE Age >= 18;`],
-['ALTER TABLE','Add an Email column with data type VARCHAR(100) to the Student table.',`ALTER TABLE Student
-ADD Email VARCHAR(100);`]
+['CREATE TABLE','Create a table named Student with StudentID as an integer primary key, StudentName as VARCHAR(100), and Age as INT.','CREATE TABLE Student (\n  StudentID INT PRIMARY KEY,\n  StudentName VARCHAR(100),\n  Age INT\n);'],
+['FOREIGN KEY','Create an Enrollment table with EnrollmentID as the primary key, StudentID as an integer, and a foreign key referencing Student(StudentID).','CREATE TABLE Enrollment (\n  EnrollmentID INT PRIMARY KEY,\n  StudentID INT,\n  FOREIGN KEY (StudentID) REFERENCES Student(StudentID)\n);'],
+['UPDATE','Change the Age to 20 for the student whose StudentID is 101.','UPDATE Student\nSET Age = 20\nWHERE StudentID = 101;'],
+['DELETE','Delete the student record whose StudentID is 101.','DELETE FROM Student\nWHERE StudentID = 101;'],
+['SELECT with WHERE','Display StudentName and Age for students whose Age is greater than 18.','SELECT StudentName, Age\nFROM Student\nWHERE Age > 18;'],
+['LIKE','Display all students whose StudentName starts with the letter A.',"SELECT *\nFROM Student\nWHERE StudentName LIKE 'A%';"],
+['CREATE VIEW','Create a view named AdultStudents showing StudentID and StudentName for students whose Age is at least 18.','CREATE VIEW AdultStudents AS\nSELECT StudentID, StudentName\nFROM Student\nWHERE Age >= 18;'],
+['ALTER TABLE','Add an Email column with data type VARCHAR(100) to the Student table.','ALTER TABLE Student\nADD Email VARCHAR(100);']
 ];
-function renderSQL(){$('sqlExercises').innerHTML=sqlTasks.map((t,i)=>`<div class="sql-card"><div class="row between"><h3>${i+1}. ${t[0]}</h3><span class="pill">Written answer</span></div><p>${t[1]}</p><textarea id="sql${i}" placeholder="Write the complete SQL statement here..."></textarea><div class="row" style="margin-top:8px"><button onclick="revealSQL(${i})">Reveal sample answer</button><button onclick="clearSQL(${i})">Clear answer</button></div><div class="answer" id="sqlAns${i}"></div></div>`).join('');}
-function revealSQL(i){$('sqlAns'+i).textContent=sqlTasks[i][2];$('sqlAns'+i).style.display='block';}
-function clearSQL(i){$('sql'+i).value='';$('sqlAns'+i).style.display='none';}
+let sqlEditors=[];
+function renderSQL(){
+ $('sqlExercises').innerHTML=sqlTasks.map((t,i)=>`<div class="sql-card"><div class="row between"><h3>${i+1}. ${t[0]}</h3><span class="pill">Written answer</span></div><p>${t[1]}</p><div class="editor-shell"><div class="editor-label"><span>● SQL Editor</span><span>SQL&nbsp;&nbsp; UTF-8</span></div><textarea id="sql${i}" spellcheck="false" placeholder="-- Write your SQL statement here"></textarea></div><div class="row" style="margin-top:8px"><button onclick="checkSQL(${i})">Check answer</button><button onclick="revealSQL(${i})">Reveal sample answer</button><button onclick="clearSQL(${i})">Clear answer</button></div><div class="feedback" id="sqlFeedback${i}"></div><div class="answer" id="sqlAns${i}"></div></div>`).join('');
+ sqlEditors=[];
+ for(let i=0;i<sqlTasks.length;i++){
+  const ta=$('sql'+i);
+  if(window.CodeMirror){
+   const cm=CodeMirror.fromTextArea(ta,{mode:'text/x-sql',theme:'material-darker',lineNumbers:true,indentUnit:2,tabSize:2,indentWithTabs:false,matchBrackets:true,viewportMargin:Infinity});
+   cm.setSize('100%',190);sqlEditors[i]=cm;
+   cm.on('keydown',(editor,e)=>{if(e.key==='Tab'){e.preventDefault();editor.replaceSelection('  ');}});
+  }else{ta.style.cssText='background:#1e1e1e;color:#d4d4d4;font:13px/1.55 Consolas,monospace;min-height:190px';sqlEditors[i]={getValue:()=>ta.value,setValue:v=>ta.value=v,refresh:()=>{}};}
+ }
+}
+function sqlValue(i){return sqlEditors[i]?sqlEditors[i].getValue():$('sql'+i).value;}
+function normalizeSQL(v){return v.toLowerCase().replace(/--.*$/gm,'').replace(/\s+/g,' ').replace(/\s*([(),;=<>])\s*/g,'$1').trim().replace(/;?$/,';');}
+function checkSQL(i){
+ const user=normalizeSQL(sqlValue(i)),expected=normalizeSQL(sqlTasks[i][2].replaceAll('\\\\n','\n').replaceAll("\\\\'","'"));
+ const ok=user===expected;
+ showFeedback('sqlFeedback'+i,ok?'Correct! Your SQL statement matches the expected syntax.':'Not quite. Check the SQL keywords, table/column names, conditions, parentheses, commas, and semicolon. You can reveal the sample answer after another attempt.',ok);
+}
+function revealSQL(i){$('sqlAns'+i).textContent=sqlTasks[i][2].replaceAll('\\\\n','\n').replaceAll("\\\\'","'");$('sqlAns'+i).style.display='block';}
+function clearSQL(i){if(sqlEditors[i])sqlEditors[i].setValue('');else $('sql'+i).value='';$('sqlAns'+i).style.display='none';$('sqlFeedback'+i).style.display='none';}
 initEer();loadNorm();renderSQL();
 </script>
 </body></html>
