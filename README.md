@@ -1,6 +1,6 @@
 # Information Management Reviewer
 
-A Google Forms-inspired, responsive study reviewer for:
+A Google Forms-inspired, responsive **written reviewer** covering:
 - EERD to Relational Model
 - Normalization (1NF, 2NF, 3NF)
 - Written SQL syntax
@@ -14,14 +14,13 @@ Open `index.html` in a browser. No installation or server is required.
 3. Open **Settings → Pages**.
 4. Under **Build and deployment**, choose **Deploy from a branch**.
 5. Select branch **main** and folder **/(root)**, then Save.
-6. Wait for GitHub Pages to publish the site. Open the URL shown in the Pages settings.
+6. Open the published GitHub Pages URL shown in the Pages settings.
 
-## Quiz features
-- 25 questions: multiple choice, true/false, and identification
-- Shuffled question order on start/restart
-- Shuffled multiple-choice options
-- Progress bar and automatic score
-- Answer feedback and review explanations
-- Identification accepts capitalization differences and extra spaces
+## Written practice
+- No multiple-choice or true/false quiz
+- EERD relationship conversion exercises
+- Normalization practice based on the uploaded `NORMALIZATION ACTIVITY.pdf`
+- Separate writing areas for 1NF, 2NF, and 3NF
+- SQL statement-writing tasks with revealable sample syntax
 
-The study guide follows the supplied Information Management examination reviewer and the related class reference PDFs. For EERD conversion and normalization, prioritize the exercises assigned in Google Classroom as directed by the examination reviewer.
+The uploaded normalization activity marks OrderID and ProductID as the composite key. The 2NF/3NF sample decomposition is based on the dependencies implied by the exercise data and is provided as a study guide; follow any additional dependency rules provided by the instructor.
