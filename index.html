@@ -47,6 +47,65 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 @media(max-width:600px){.panel{padding:16px}.tab{flex:1}.question{font-size:17px}}
 </style>
+
+<style>
+:root{--bg:#f0ebf8;--panel:#fff;--panel2:#f8f7fb;--line:#dadce0;--text:#202124;--muted:#5f6368;--accent:#673ab7;--accent2:#512da8;--green:#188038;--red:#d93025}
+body{background:var(--bg);color:var(--text);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:transparent;border:0;padding:26px 18px 12px}
+header .wrap{max-width:770px}
+.kicker{display:none}
+h1{font-size:30px;font-weight:400;color:#202124;margin:0 0 7px}
+.subtitle{font-size:14px;color:#5f6368}
+nav{margin-top:18px;border-bottom:1px solid #dadce0;gap:4px}
+.tab{border:0;border-radius:6px 6px 0 0;background:transparent;color:#5f6368;padding:12px 18px}
+.tab.active{background:transparent;color:var(--accent);border-bottom:3px solid var(--accent)}
+main{max-width:770px;margin:12px auto;padding:0 18px 55px}
+.panel,.form-card,.form-intro{background:#fff;border:1px solid #dadce0;border-radius:9px;padding:24px;margin-bottom:13px;box-shadow:0 1px 2px rgba(60,64,67,.08)}
+.panel:first-child{border-top:8px solid var(--accent)}
+h2{font-size:23px;font-weight:400;margin:0 0 12px}
+h3{font-size:16px;font-weight:600;color:#202124;margin:22px 0 8px}
+p{color:#3c4043}
+.muted{color:#5f6368}
+.tag{background:#f1ebfa;color:#512da8;border-radius:4px}
+.mini{background:#faf9fc;border:1px solid #e5e1ec}
+.callout{background:#f5f0fa;border-left-color:var(--accent);color:#3c4043}
+pre{background:#f8f9fa;color:#202124;border-color:#dadce0}
+code{background:#f1f3f4;color:#202124}
+textarea,input[type=text]{width:100%;border:0;border-bottom:1px solid #dadce0;border-radius:0;background:transparent;color:#202124;padding:12px 2px;font:15px Arial;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-bottom:2px solid var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.secondary{background:white;border:1px solid #dadce0;color:var(--accent)}
+button.secondary:hover,.tab:hover{background:#f6f1fb}
+.feedback{background:#f8f9fa;border-color:#dadce0;color:#202124}
+footer{color:#777}
+.form-intro{padding:0;overflow:hidden}
+.form-cover{height:10px;background:var(--accent)}
+.form-title{padding:23px 24px 18px}
+.form-title h2{font-size:27px;margin:5px 0}
+.form-eyebrow{font-size:11px;font-weight:bold;letter-spacing:1px;color:var(--accent)}
+.form-title p{margin-bottom:0}
+.form-card{border-left:5px solid transparent}
+.diagram-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.diagram-status{background:#f5f0fa;color:#512da8;padding:9px 12px;border-radius:6px;font-size:13px;margin-bottom:12px}
+.diagram-stage{height:560px;position:relative;overflow:auto;border:1px solid #dadce0;border-radius:8px;background-color:#fff;background-image:radial-gradient(#d7d2df 1px,transparent 1px);background-size:20px 20px;min-width:100%}
+.diagram-svg{position:absolute;inset:0;z-index:1;overflow:visible}
+.connector-line{stroke:#6b7280;stroke-width:2.2;cursor:pointer}
+.connector-line:hover{stroke:#673ab7;stroke-width:4}
+.connector-label{font:600 12px Arial;fill:#512da8;text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.diagram-node{position:absolute;z-index:2;width:205px;background:white;border:1px solid #8c7aa8;border-radius:7px;box-shadow:0 2px 7px rgba(40,30,60,.14);cursor:grab;touch-action:none;user-select:none}
+.diagram-node:active{cursor:grabbing}
+.node-head{display:flex;align-items:center;justify-content:space-between;background:#eee7f7;color:#45277d;font-weight:bold;font-size:13px;padding:9px 11px;border-bottom:1px solid #d8cce8}
+.node-delete{border:0;background:transparent;color:#6b5b7c;font-size:19px;line-height:1;cursor:pointer;padding:0 3px}
+.node-fields{padding:7px 11px;font-size:13px;color:#3c4043}
+.node-fields div{padding:4px 0;border-bottom:1px solid #f0edf3}
+.node-fields div:last-child{border-bottom:0}
+.node-fields b{display:inline-block;min-width:43px;color:#673ab7;font-size:10px}
+.selected-node{outline:3px solid #673ab7}
+.active-tool{background:#ede7f6!important;border-color:#673ab7!important}
+.diagram-help{font-size:12px;color:#5f6368}
+@media(max-width:600px){header{padding-top:18px}h1{font-size:25px}.panel,.form-card{padding:17px}.tab{padding:10px 9px;font-size:13px}.diagram-stage{height:520px}.diagram-node{width:185px}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap">
@@ -56,6 +115,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <nav>
 <button class="tab active" data-tab="study">Study Guide</button>
 <button class="tab" data-tab="written">Written Practice</button>
+<button class="tab" data-tab="diagram">EERD Builder</button>
 <button class="tab" data-tab="tips">Exam Tips</button>
 </nav>
 </div></header>
@@ -241,6 +301,49 @@ WHERE Age >= 18;</pre></div>
 ADD Email VARCHAR(100);</pre></div>
 </div></section>
 
+
+<section id="diagram" class="hidden">
+  <div class="form-intro">
+    <div class="form-cover"></div>
+    <div class="form-title">
+      <span class="form-eyebrow">INTERACTIVE WORKSPACE</span>
+      <h2>EERD Diagram Builder</h2>
+      <p>Build an entity-relationship diagram using table-shaped boxes and connectors, similar to a simple Miro board. Add entities, edit their attributes, drag them around, and connect them with labeled arrows.</p>
+    </div>
+  </div>
+  <div class="form-card">
+    <h3>Diagram controls</h3>
+    <p class="muted">Select <b>Connect boxes</b>, then click the first entity and the second entity. Drag a box to reposition it.</p>
+    <div class="diagram-toolbar">
+      <button class="primary" id="addEntity">＋ Add entity</button>
+      <button class="secondary" id="connectMode">↗ Connect boxes</button>
+      <button class="secondary" id="clearConnections">Clear connectors</button>
+      <button class="secondary" id="resetDiagram">Reset example</button>
+    </div>
+    <div id="diagramStatus" class="diagram-status">Ready. Add an entity or move the sample tables.</div>
+    <div class="diagram-stage" id="diagramStage">
+      <svg id="diagramSvg" class="diagram-svg" aria-hidden="true"></svg>
+      <div class="diagram-node" data-node="student" style="left:45px;top:55px">
+        <div class="node-head"><span>STUDENT</span><button class="node-delete" title="Delete entity">×</button></div>
+        <div class="node-fields"><div><b>PK</b> StudentID</div><div>StudentName</div><div>Email</div></div>
+      </div>
+      <div class="diagram-node" data-node="enrollment" style="left:360px;top:230px">
+        <div class="node-head"><span>ENROLLMENT</span><button class="node-delete" title="Delete entity">×</button></div>
+        <div class="node-fields"><div><b>PK, FK</b> StudentID</div><div><b>PK, FK</b> CourseID</div><div>EnrollmentDate</div></div>
+      </div>
+      <div class="diagram-node" data-node="course" style="left:690px;top:55px">
+        <div class="node-head"><span>COURSE</span><button class="node-delete" title="Delete entity">×</button></div>
+        <div class="node-fields"><div><b>PK</b> CourseID</div><div>CourseName</div><div>Units</div></div>
+      </div>
+    </div>
+    <p class="diagram-help">Tip: Click an entity box to edit its table name and fields. Use <b>PK</b> and <b>FK</b> labels in the fields to identify keys. Connector lines can be selected and removed.</p>
+  </div>
+  <div class="form-card">
+    <h3>How the sample relationship works</h3>
+    <p>STUDENT and COURSE have a many-to-many relationship. ENROLLMENT acts as the associative table, containing foreign keys to both tables. Its combined key can be <code>(StudentID, CourseID)</code>.</p>
+  </div>
+</section>
+
 <section id="tips" class="hidden">
 <div class="panel"><h2>Exam Tips</h2>
 <ul>
@@ -249,7 +352,7 @@ ADD Email VARCHAR(100);</pre></div>
 <li>For normalization, identify the key and dependencies before decomposing the table.</li>
 <li>For SQL, write each command from memory, then check every comma, parenthesis, quote, and semicolon.</li>
 <li>For UPDATE and DELETE, check whether the WHERE condition is present and correct.</li>
-<li>Try the quiz more than once. The question order and multiple-choice options change on each restart.</li>
+<li>Practice writing the table structures, dependencies, and SQL commands without looking at the sample answers.</li>
 </ul>
 <div class="callout">This reviewer follows the supplied examination reviewer and related class reference materials. Use your instructor's exact exercise examples to prepare for the actual exam.</div>
 </div>
@@ -257,50 +360,129 @@ ADD Email VARCHAR(100);</pre></div>
 </main>
 <footer>Information Management • Personal study reviewer</footer>
 <script>
-const questions = [
-{type:"mc",q:"In a 1:M relationship, where is the foreign key normally placed?",a:["In the table on the many side","In the table on the one side","In a new table in every case","In a separate database"],c:0,e:"The primary key from the one side is stored as a foreign key in the many-side table."},
-{type:"mc",q:"How is an M:N relationship commonly represented in the relational model?",a:["By placing a foreign key in only one table","By creating an associative table with both foreign keys","By deleting one of the entities","By combining every attribute into one column"],c:1,e:"An M:N relationship is resolved through an associative table that references both participating entities."},
-{type:"mc",q:"What should be done with a composite attribute when creating relational columns?",a:["Store it as a list in one cell","Remove it completely","Break it into its simple components","Turn every component into a separate database"],c:2,e:"A composite attribute is represented by its component attributes, such as Street, City, and ZIP."},
-{type:"mc",q:"How is a multivalued attribute usually mapped?",a:["As a separate table linked to the original entity","As a comment in the database","As a duplicate primary key","As a view only"],c:0,e:"A multivalued attribute gets its own table, which includes the original entity's primary key as a foreign key."},
-{type:"mc",q:"A weak entity's primary key commonly includes which combination?",a:["Only a random value","The owner's primary key and the weak entity's partial identifier","Only a non-key attribute","The primary keys of every table in the database"],c:1,e:"A weak entity is identified through its owner and its partial identifier."},
-{type:"tf",q:"For a 1:M relationship, the foreign key is normally placed in the many-side table.",a:["True","False"],c:0,e:"The many-side table stores the primary key of the one-side table as a foreign key."},
-{type:"mc",q:"A relationship where an entity is related to itself is called what?",a:["Ternary","Binary","Unary or recursive","Associative"],c:2,e:"A unary relationship connects an entity type to itself."},
-{type:"mc",q:"What is commonly created to represent a ternary relationship?",a:["A separate table with foreign keys to all three participating entities","A table with only one of the entities","A multivalued column","A view without references"],c:0,e:"A ternary relationship involves three entity types and is mapped using a separate relation referencing all three."},
-{type:"tf",q:"An M:N relationship can always be represented correctly by placing one foreign key in just one of the two original tables.",a:["True","False"],c:1,e:"A direct single foreign key cannot represent all combinations in an M:N relationship; an associative table is used."},
-{type:"mc",q:"What does the functional dependency A → B mean?",a:["B determines A in every case","A and B must be primary keys","A determines the value of B","A and B cannot appear in one table"],c:2,e:"A → B means the value of A determines the value of B."},
-{type:"mc",q:"Which condition is required for 1NF?",a:["Each cell contains an atomic value","Every table must have exactly two keys","There are no foreign keys","All tables must contain the same columns"],c:0,e:"1NF requires atomic values and no repeating groups or lists within a field."},
-{type:"mc",q:"A table has a composite primary key. A non-key attribute depends on only one part of that key. What issue is present?",a:["Transitive dependency","Partial dependency","Multivalued attribute","Referential integrity"],c:1,e:"A non-key attribute depending on only part of a composite key is a partial dependency."},
-{type:"mc",q:"What does 2NF require in addition to 1NF?",a:["No foreign keys","No primary key","Every non-key attribute depends on the entire primary key","Every attribute must be numeric"],c:2,e:"2NF removes partial dependencies so non-key attributes depend on the whole key."},
-{type:"mc",q:"A non-key attribute determines another non-key attribute. What kind of dependency may this indicate?",a:["Partial dependency","Transitive dependency","Composite attribute","Unary relationship"],c:1,e:"A non-key attribute determining another non-key attribute indicates a transitive dependency."},
-{type:"mc",q:"What does 3NF require?",a:["1NF only","2NF and no transitive dependencies","No primary key","Every table must have one column"],c:1,e:"3NF builds on 2NF and removes transitive dependencies of non-key attributes."},
-{type:"tf",q:"A partial dependency is associated with a non-key attribute depending on only part of a composite key.",a:["True","False"],c:0,e:"That is the definition of a partial dependency."},
-{type:"id",q:"Name the normal form that requires one atomic value in each cell.",answers:["1NF","first normal form","first nf"],e:"1NF (First Normal Form) requires atomic values and no repeating groups."},
-{type:"id",q:"What SQL command is used to change existing row values?",answers:["UPDATE"],e:"UPDATE changes values in existing rows, usually with SET and a WHERE condition."},
-{type:"id",q:"What SQL command removes selected rows from a table?",answers:["DELETE","DELETE FROM"],e:"DELETE FROM removes rows. A WHERE condition selects which rows to remove."},
-{type:"mc",q:"Which SQL statement correctly creates a table named Courses with CourseID as its primary key?",a:["CREATE Courses (CourseID INT PRIMARY KEY);","CREATE TABLE Courses (CourseID INT PRIMARY KEY);","MAKE TABLE Courses (CourseID INT);","TABLE Courses CREATE (CourseID);"],c:1,e:"The correct structure is CREATE TABLE table_name (column definition, ...);"},
-{type:"mc",q:"Which clause filters rows based on a condition?",a:["ORDER BY","WHERE","VALUES","REFERENCES"],c:1,e:"WHERE specifies the condition rows must satisfy."},
-{type:"mc",q:"In a LIKE pattern, what does the percent sign (%) represent?",a:["Exactly one character","A number only","Zero or more characters","A space only"],c:2,e:"% matches zero or more characters in a LIKE pattern."},
-{type:"mc",q:"Which pattern finds names that start with the letter A?",a:["LIKE '%A'","LIKE '_A'","LIKE 'A%'","LIKE '%A%'"],c:2,e:"A% means the value begins with A and may have any number of characters after it."},
-{type:"mc",q:"What is a view?",a:["A virtual table based on a SELECT query","A physical copy of the computer screen","A command that deletes a table","A type of primary key"],c:0,e:"A view is a virtual table based on a SELECT query."},
-{type:"mc",q:"Which command changes a table's structure, such as adding or dropping a column?",a:["UPDATE","ALTER TABLE","DELETE","SELECT"],c:1,e:"ALTER TABLE changes a table definition. Options include ADD, MODIFY, and DROP."}
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
+    ["study","written","diagram","tips"].forEach(id => $(id).classList.toggle("hidden", id !== button.dataset.tab));
+    if (button.dataset.tab === "diagram") requestAnimationFrame(drawConnectors);
+  });
+});
+function toggleAnswer(id){$(id).classList.toggle("hidden")}
+
+/* Simple drag-and-connect ERD board */
+const stage = $("diagramStage"), svg = $("diagramSvg");
+let nodes = [...stage.querySelectorAll(".diagram-node")], links = [
+  {from:"student",to:"enrollment",label:"1 : M"},
+  {from:"course",to:"enrollment",label:"1 : M"}
 ];
-const $=id=>document.getElementById(id);
-let quiz=[],index=0,score=0,answered=false,results=[];
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function typeName(t){return t==="mc"?"Multiple Choice":t==="tf"?"True or False":"Identification"}
-function startQuiz(){quiz=shuffle(questions).map(q=>{let z={...q};if(q.type==="mc"){let opts=q.a.map((v,i)=>({v,ok:i===q.c}));z.opts=shuffle(opts)}else if(q.type==="tf"){let opts=q.a.map((v,i)=>({v,ok:i===q.c}));z.opts=opts}return z});index=0;score=0;results=[];$("result").classList.add("hidden");$("quiz").querySelector(".panel").classList.remove("hidden");render()}
-function render(){answered=false;let q=quiz[index];$("qcount").textContent=`Question ${index+1} of ${quiz.length}`;$("qtype").textContent=typeName(q.type);$("progress").style.width=`${index/quiz.length*100}%`;$("question").textContent=q.q;$("feedback").className="feedback hidden";$("feedback").textContent="";$("checkBtn").classList.remove("hidden");$("checkBtn").disabled=false;$("nextBtn").classList.add("hidden");let area=$("answerArea");area.innerHTML="";
-if(q.type==="id"){let inp=document.createElement("input");inp.type="text";inp.id="typedAnswer";inp.placeholder="Type your answer here";inp.autocomplete="off";area.appendChild(inp)}
-else{let opts=document.createElement("div");opts.className="options";q.opts.forEach((o,i)=>{let lab=document.createElement("label");lab.className="option";let inp=document.createElement("input");inp.type="radio";inp.name="answer";inp.value=i;let span=document.createElement("span");span.textContent=o.v;lab.append(inp,span);opts.appendChild(lab)});area.appendChild(opts)}
+let connecting = false, firstNode = null, drag = null, nextId = 1;
+function status(message){$("diagramStatus").textContent = message}
+function centerOf(node){
+  const x = node.offsetLeft + node.offsetWidth/2;
+  const y = node.offsetTop + node.offsetHeight/2;
+  return {x,y};
 }
-function check(){if(answered)return;let q=quiz[index],correct=false,chosen="";
-if(q.type==="id"){chosen=$("typedAnswer").value.trim().replace(/\s+/g," ").toLowerCase();if(!chosen){$("feedback").textContent="Please enter an answer first.";$("feedback").className="feedback bad";return}correct=q.answers.some(a=>a.toLowerCase()===chosen)}
-else{let selected=document.querySelector('input[name="answer"]:checked');if(!selected){$("feedback").textContent="Please select an answer first.";$("feedback").className="feedback bad";return}let n=Number(selected.value);chosen=q.opts[n].v;correct=q.opts[n].ok;document.querySelectorAll(".option").forEach((el,i)=>{el.classList.add(q.opts[i].ok?"correct":(i===n?"wrong":""));el.querySelector("input").disabled=true})}
-if(correct)score++;answered=true;results.push({q,correct,chosen});$("feedback").textContent=(correct?"Correct! ":"Not quite. ")+q.e;$("feedback").className="feedback "+(correct?"good":"bad");$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===quiz.length-1?"See results":"Next question";if(q.type==="id")$("typedAnswer").disabled=true}
-function next(){if(index<quiz.length-1){index++;render()}else showResults()}
-function showResults(){$("progress").style.width="100%";$("quiz").querySelector(".panel").classList.add("hidden");let r=$("result");r.classList.remove("hidden");let pct=Math.round(score/quiz.length*100);r.innerHTML=`<h2>Quiz complete!</h2><div class="score">${score}/${quiz.length}</div><p>${pct}% correct</p><p class="muted">Review the explanations below, then restart to get a new question order.</p><div class="progress-wrap"><div class="progress" style="width:${pct}%"></div></div><h3>Answer review</h3>`;results.forEach((x,i)=>{let d=document.createElement("div");d.className="review-item";let p=document.createElement("p");p.innerHTML=`<b>${i+1}. ${x.q.q}</b>`;let a=document.createElement("p");a.textContent=(x.correct?"✓ Correct":"✗ Incorrect")+" — "+(x.q.type==="id"?x.q.answers[0]:x.q.type==="tf"?x.q.a[x.q.c]:x.q.a[x.q.c]);let e=document.createElement("p");e.className="muted";e.textContent=x.q.e;d.append(p,a,e);r.appendChild(d)});let b=document.createElement("button");b.className="primary";b.textContent="Retake quiz";b.onclick=startQuiz;r.appendChild(b)}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["study","written","tips"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));}));
-$("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",startQuiz);
-function toggleAnswer(id){document.getElementById(id).classList.toggle('hidden')}
+function drawConnectors(){
+  if(!stage || !svg) return;
+  svg.setAttribute("width", stage.clientWidth);
+  svg.setAttribute("height", stage.clientHeight);
+  svg.setAttribute("viewBox", `0 0 ${stage.clientWidth} ${stage.clientHeight}`);
+  svg.innerHTML = `<defs><marker id="arrowHead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#6b7280"/></marker></defs>`;
+  links.forEach((link,index)=>{
+    const a = stage.querySelector(`[data-node="${link.from}"]`);
+    const b = stage.querySelector(`[data-node="${link.to}"]`);
+    if(!a || !b) return;
+    const p1=centerOf(a), p2=centerOf(b);
+    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",p1.x); line.setAttribute("y1",p1.y);
+    line.setAttribute("x2",p2.x); line.setAttribute("y2",p2.y);
+    line.setAttribute("class","connector-line");
+    line.setAttribute("marker-end","url(#arrowHead)");
+    line.style.pointerEvents="stroke";
+    line.addEventListener("click",()=>{links.splice(index,1);drawConnectors();status("Connector removed.")});
+    svg.appendChild(line);
+    const text=document.createElementNS("http://www.w3.org/2000/svg","text");
+    text.setAttribute("x",(p1.x+p2.x)/2); text.setAttribute("y",(p1.y+p2.y)/2-8);
+    text.setAttribute("class","connector-label"); text.textContent=link.label;
+    svg.appendChild(text);
+  });
+}
+function activateNode(node){
+  node.addEventListener("click",e=>{
+    if(e.target.closest(".node-delete")) return;
+    if(connecting){
+      const id=node.dataset.node;
+      if(!firstNode){firstNode=id;node.classList.add("selected-node");status("First entity selected. Now click the second entity.");}
+      else if(firstNode===id){status("Choose a different entity.");}
+      else{
+        const label=prompt("Relationship label (for example, 1 : M or M : N):","1 : M");
+        if(label!==null){links.push({from:firstNode,to:id,label:label.trim()||"Related"});status("Connector added.");}
+        const selected=stage.querySelector(".selected-node");if(selected)selected.classList.remove("selected-node");
+        firstNode=null;connecting=false;$("connectMode").classList.remove("active-tool");drawConnectors();
+      }
+    } else if(!e.target.closest(".node-head button")){
+      const currentName=node.querySelector(".node-head span").textContent;
+      const currentFields=[...node.querySelectorAll(".node-fields div")].map(el=>el.textContent).join("\n");
+      const name=prompt("Table / entity name:",currentName);
+      if(name===null)return;
+      const fields=prompt("Enter one field per line. Example: PK StudentID\\nStudentName\\nFK DepartmentID",currentFields);
+      if(fields===null)return;
+      node.querySelector(".node-head span").textContent=name.trim().toUpperCase()||"ENTITY";
+      node.querySelector(".node-fields").innerHTML="";
+      fields.split("\n").map(s=>s.trim()).filter(Boolean).forEach(field=>{
+        const div=document.createElement("div");
+        const match=field.match(/^(PK(?:,\s*FK)?|FK)\s+(.+)$/i);
+        if(match){const b=document.createElement("b");b.textContent=match[1].toUpperCase();div.append(b,document.createTextNode(" "+match[2]));}
+        else div.textContent=field;
+        node.querySelector(".node-fields").appendChild(div);
+      });
+      drawConnectors();
+    }
+  });
+  node.addEventListener("pointerdown",e=>{
+    if(e.target.closest("button") || connecting) return;
+    drag={node,startX:e.clientX,startY:e.clientY,left:node.offsetLeft,top:node.offsetTop};
+    node.setPointerCapture(e.pointerId);
+  });
+  node.addEventListener("pointermove",e=>{
+    if(!drag || drag.node!==node)return;
+    node.style.left=Math.max(0,drag.left+e.clientX-drag.startX)+"px";
+    node.style.top=Math.max(0,drag.top+e.clientY-drag.startY)+"px";
+    drawConnectors();
+  });
+  node.addEventListener("pointerup",()=>{drag=null});
+  node.querySelector(".node-delete").addEventListener("click",()=>{
+    const id=node.dataset.node;
+    links=links.filter(link=>link.from!==id&&link.to!==id);
+    node.remove();nodes=nodes.filter(n=>n!==node);drawConnectors();status("Entity deleted.");
+  });
+}
+nodes.forEach(activateNode);
+$("addEntity").addEventListener("click",()=>{
+  const id="entity"+(nextId++);
+  const node=document.createElement("div");node.className="diagram-node";node.dataset.node=id;
+  node.style.left=(30+(nodes.length%3)*270)+"px";node.style.top=(35+Math.floor(nodes.length/3)*190)+"px";
+  node.innerHTML='<div class="node-head"><span>NEW ENTITY</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> EntityID</div><div>AttributeName</div></div>';
+  stage.appendChild(node);nodes.push(node);activateNode(node);drawConnectors();status("Entity added. Click the box to edit its name and fields.");
+});
+$("connectMode").addEventListener("click",()=>{
+  connecting=!connecting;firstNode=null;
+  stage.querySelectorAll(".selected-node").forEach(n=>n.classList.remove("selected-node"));
+  $("connectMode").classList.toggle("active-tool",connecting);
+  status(connecting?"Connect mode: click the first entity.":"Connect mode cancelled.");
+});
+$("clearConnections").addEventListener("click",()=>{links=[];drawConnectors();status("All connectors cleared.")});
+$("resetDiagram").addEventListener("click",()=>{
+  stage.querySelectorAll(".diagram-node").forEach(n=>n.remove());
+  stage.insertAdjacentHTML("beforeend",`
+    <div class="diagram-node" data-node="student" style="left:45px;top:55px"><div class="node-head"><span>STUDENT</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> StudentID</div><div>StudentName</div><div>Email</div></div></div>
+    <div class="diagram-node" data-node="enrollment" style="left:360px;top:230px"><div class="node-head"><span>ENROLLMENT</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK, FK</b> StudentID</div><div><b>PK, FK</b> CourseID</div><div>EnrollmentDate</div></div></div>
+    <div class="diagram-node" data-node="course" style="left:690px;top:55px"><div class="node-head"><span>COURSE</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> CourseID</div><div>CourseName</div><div>Units</div></div></div>`);
+  nodes=[...stage.querySelectorAll(".diagram-node")];nodes.forEach(activateNode);
+  links=[{from:"student",to:"enrollment",label:"1 : M"},{from:"course",to:"enrollment",label:"1 : M"}];
+  connecting=false;firstNode=null;$("connectMode").classList.remove("active-tool");drawConnectors();status("Example diagram restored.");
+});
+window.addEventListener("resize",drawConnectors);
 </script>
 </body></html>
