@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Management Reviewer</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f1f2f5;--muted:#a5a9b4;--accent:#8ab4f8;--accent2:#c6dcff;--green:#81c995;--red:#f28b82;--yellow:#fdd663}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,Helvetica,sans-serif}
+header{padding:30px 18px 24px;background:#17191e;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto;padding:0 18px}
+.kicker{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:8px 0}
+.subtitle{color:var(--muted);margin:0;max-width:700px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:8px;cursor:pointer;font-weight:600}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#111827}
+main{max-width:900px;margin:24px auto;padding:0 18px 50px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:20px 0 7px;color:var(--accent2)}
+p{margin:8px 0}ul,ol{padding-left:22px}li{margin:5px 0}
+.muted{color:var(--muted)}.tag{display:inline-block;font-size:12px;color:var(--accent2);background:#263449;padding:3px 8px;border-radius:20px;margin:2px 4px 2px 0}
+code,pre{font-family:Consolas,monospace}code{background:#292d35;padding:2px 5px;border-radius:4px;color:#d7e6ff}
+pre{white-space:pre-wrap;background:#101216;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto;color:#dce6f7;font-size:13px}
+.callout{border-left:3px solid var(--accent);padding:10px 14px;background:#202733;border-radius:0 8px 8px 0;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mini{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:13px}
+.hidden{display:none!important}
+.progress-wrap{height:7px;background:#30343d;border-radius:9px;overflow:hidden;margin:12px 0 18px}
+.progress{height:100%;width:0;background:var(--accent);transition:width .2s}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
+.question{font-size:19px;font-weight:700;margin:14px 0}
+.options{display:grid;gap:9px;margin:16px 0}
+.option{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;background:#20232a;cursor:pointer}
+.option:hover{border-color:#7589a8}.option input{margin-top:5px;accent-color:var(--accent)}
+.option.correct{border-color:var(--green);background:#1d3027}.option.wrong{border-color:var(--red);background:#342323}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#101216;color:var(--text);font-size:15px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button.primary,button.secondary{padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+button.primary{background:var(--accent);border:1px solid var(--accent);color:#111827}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.feedback{margin-top:14px;padding:12px;border-radius:8px;background:#202733;border:1px solid var(--line)}
+.feedback.good{border-color:#426d51}.feedback.bad{border-color:#804a4a}
+.score{font-size:42px;font-weight:bold;color:var(--accent)}
+.review-item{border-top:1px solid var(--line);padding:13px 0}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:600px){.panel{padding:16px}.tab{flex:1}.question{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Study guide + practice quiz</div>
+<h1>Information Management Reviewer</h1>
+<p class="subtitle">EERD to Relational Model • Normalization • Written SQL Syntax</p>
+<nav>
+<button class="tab active" data-tab="study">Study Guide</button>
+<button class="tab" data-tab="quiz">Practice Quiz</button>
+<button class="tab" data-tab="tips">Exam Tips</button>
+</nav>
+</div></header>
+<main>
+<section id="study">
+<div class="panel">
+<h2>What to focus on</h2>
+<p>The exam reviewer identifies three main areas. Use the Google Classroom exercises as the main practice material for EERD conversion and normalization. For SQL, practice writing the syntax correctly by hand.</p>
+<div><span class="tag">EERD conversion</span><span class="tag">1NF, 2NF, 3NF</span><span class="tag">SQL syntax</span></div>
+</div>
+<div class="panel">
+<h2>1. EERD to Relational Model</h2>
+<p>When converting an Enhanced Entity-Relationship Diagram (EERD) into relational tables, identify the entities, attributes, keys, and relationships first.</p>
+<h3>Basic conversion rules</h3>
+<div class="grid">
+<div class="mini"><b>Regular entity</b><p>Make one table. Its attributes become columns, and its identifier becomes the primary key.</p></div>
+<div class="mini"><b>Composite attribute</b><p>Break it into its simple components. Example: Address may become Street, City, and ZIP.</p></div>
+<div class="mini"><b>Multivalued attribute</b><p>Create a separate table. Include the original entity's primary key as a foreign key.</p></div>
+<div class="mini"><b>Weak entity</b><p>Create a separate table. Its primary key commonly combines its partial identifier with the owner's primary key.</p></div>
+<div class="mini"><b>Derived attribute</b><p>Usually calculated from other stored data, so it does not normally need its own stored column.</p></div>
+<div class="mini"><b>Associative entity</b><p>Create a table for it and connect it to the participating entities using foreign keys.</p></div>
+</div>
+<h3>Relationship mapping</h3>
+<ul>
+<li><b>1:1:</b> Place a foreign key in one of the tables, commonly on the optional/mandatory side according to the participation rules. Add a uniqueness constraint when needed to preserve one-to-one.</li>
+<li><b>1:M:</b> Put the primary key from the “1” side as a foreign key in the “many” side table.</li>
+<li><b>M:N:</b> Create a new associative table. Store both entities' primary keys as foreign keys; together they commonly form a composite primary key.</li>
+<li><b>Unary (recursive):</b> An entity relates to itself. For a 1:M relationship, a self-referencing foreign key can be placed in the same table. For M:N, create a separate associative table.</li>
+<li><b>Ternary:</b> Create a separate table containing foreign keys that refer to all three participating entities.</li>
+</ul>
+<h3>Quick example: M:N</h3>
+<p>One student can enroll in many courses, and one course can have many students. The relationship needs its own table.</p>
+<pre>STUDENT(StudentID, StudentName)
+COURSE(CourseID, CourseName)
+ENROLLMENT(StudentID, CourseID, DateEnrolled)
+
+ENROLLMENT.StudentID → STUDENT.StudentID
+ENROLLMENT.CourseID  → COURSE.CourseID
+Primary key: (StudentID, CourseID)</pre>
+<div class="callout"><b>Remember:</b> A foreign key connects tables. In a 1:M relationship, the foreign key goes on the many side. In an M:N relationship, make a bridge/associative table.</div>
+</div>
+<div class="panel">
+<h2>2. Normalization</h2>
+<p>Normalization organizes data into related tables to reduce unnecessary repetition and avoid data problems.</p>
+<h3>Why normalize?</h3>
+<div class="grid">
+<div class="mini"><b>Insertion anomaly</b><p>Difficulty adding a fact without adding unrelated data.</p></div>
+<div class="mini"><b>Update anomaly</b><p>The same fact appears in multiple rows and must be changed in several places.</p></div>
+<div class="mini"><b>Deletion anomaly</b><p>Deleting one record accidentally removes another useful fact.</p></div>
+</div>
+<h3>Functional dependency</h3>
+<p><code>A → B</code> means the value of A determines the value of B. A is the determinant; B depends on A.</p>
+<h3>The normal forms</h3>
+<div class="mini"><b>1NF — First Normal Form</b><ul><li>Each cell contains one atomic value.</li><li>No repeating groups or lists stored in one field.</li><li>Each row can be identified uniquely.</li></ul><p><b>Memory cue:</b> One value per cell.</p></div>
+<div class="mini" style="margin-top:10px"><b>2NF — Second Normal Form</b><ul><li>Must already be in 1NF.</li><li>Every non-key attribute depends on the entire primary key.</li><li>No partial dependency on only part of a composite key.</li></ul><p><b>Memory cue:</b> Whole key, not part of the key.</p></div>
+<div class="mini" style="margin-top:10px"><b>3NF — Third Normal Form</b><ul><li>Must already be in 2NF.</li><li>No transitive dependency of non-key attributes on the primary key.</li><li>Non-key attributes should depend on the key, the whole key, and nothing but the key.</li></ul><p><b>Memory cue:</b> No non-key attribute depending on another non-key attribute.</p></div>
+<h3>How to solve a normalization exercise</h3>
+<ol>
+<li>Identify the primary key (single or composite).</li>
+<li>Check 1NF: look for lists, repeating groups, or non-atomic values.</li>
+<li>Check 2NF: if the key is composite, check whether a non-key attribute depends on only part of it.</li>
+<li>Check 3NF: check whether a non-key attribute determines another non-key attribute.</li>
+<li>Separate the data into tables and keep the needed primary key/foreign key connections.</li>
+</ol>
+<div class="callout"><b>Important:</b> A partial dependency is relevant when a key has multiple attributes. A transitive dependency involves a non-key attribute determining another non-key attribute.</div>
+</div>
+<div class="panel">
+<h2>3. SQL Syntax</h2>
+<p>These are the SQL commands explicitly listed in the exam reviewer. Practice writing the punctuation and keywords accurately.</p>
+<h3>CREATE TABLE</h3>
+<pre>CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(100),
+    Age INT
+);</pre>
+<h3>FOREIGN KEY</h3>
+<pre>CREATE TABLE Enrollments (
+    EnrollmentID INT PRIMARY KEY,
+    StudentID INT,
+    FOREIGN KEY (StudentID)
+        REFERENCES Students(StudentID)
+);</pre>
+<h3>UPDATE</h3>
+<pre>UPDATE Students
+SET Age = 20
+WHERE StudentID = 1;</pre>
+<p class="muted">Use WHERE to target the intended row. Without WHERE, all rows may be updated.</p>
+<h3>DELETE</h3>
+<pre>DELETE FROM Students
+WHERE StudentID = 1;</pre>
+<p class="muted">Use WHERE to specify which row(s) to delete. Without WHERE, all rows in the table may be deleted.</p>
+<h3>SELECT with WHERE</h3>
+<pre>SELECT StudentName, Age
+FROM Students
+WHERE Age >= 18;</pre>
+<h3>LIKE operator</h3>
+<pre>SELECT *
+FROM Students
+WHERE StudentName LIKE 'A%';</pre>
+<ul><li><code>%</code> matches zero or more characters.</li><li><code>_</code> matches exactly one character.</li></ul>
+<p>Examples: <code>'A%'</code> starts with A; <code>'%son'</code> ends with son; <code>'%ann%'</code> contains ann; <code>'J_n'</code> has one character between J and n.</p>
+<h3>CREATE VIEW</h3>
+<pre>CREATE VIEW AdultStudents AS
+SELECT StudentID, StudentName
+FROM Students
+WHERE Age >= 18;</pre>
+<p>A view is a virtual table based on a SELECT query.</p>
+<h3>ALTER TABLE</h3>
+<pre>-- Add a column
+ALTER TABLE Students
+ADD Email VARCHAR(100);
+
+-- Modify a column (MySQL)
+ALTER TABLE Students
+MODIFY Email VARCHAR(150);
+
+-- Drop a column
+ALTER TABLE Students
+DROP COLUMN Email;</pre>
+<div class="callout"><b>Syntax checklist:</b> Check parentheses, commas, quotation marks, semicolons, table/column names, and SQL keywords. Text values use single quotation marks, for example <code>'Edward'</code>.</div>
+</div>
+</section>
+<section id="quiz" class="hidden">
+<div class="panel">
+<h2>Practice Quiz</h2>
+<p class="muted">25 questions • Multiple choice, True/False, and Identification. Questions and multiple-choice options are shuffled when the quiz starts or restarts.</p>
+<div class="qtop"><span id="qcount">Question 1 of 25</span><span id="qtype">Multiple Choice</span></div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div class="question" id="question"></div>
+<div id="answerArea"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions">
+<button class="primary" id="checkBtn">Check answer</button>
+<button class="primary hidden" id="nextBtn">Next question</button>
+<button class="secondary" id="restartBtn">Restart quiz</button>
+</div>
+</div>
+<div id="result" class="panel hidden"></div>
+</section>
+<section id="tips" class="hidden">
+<div class="panel"><h2>Exam Tips</h2>
+<ul>
+<li>For EERD conversion and normalization, prioritize the exercises uploaded in Google Classroom, as the exam reviewer specifically points to them as the main study materials.</li>
+<li>Practice mapping 1:1, 1:M, M:N, unary, and ternary relationships.</li>
+<li>For normalization, identify the key and dependencies before decomposing the table.</li>
+<li>For SQL, write each command from memory, then check every comma, parenthesis, quote, and semicolon.</li>
+<li>For UPDATE and DELETE, check whether the WHERE condition is present and correct.</li>
+<li>Try the quiz more than once. The question order and multiple-choice options change on each restart.</li>
+</ul>
+<div class="callout">This reviewer follows the supplied examination reviewer and related class reference materials. Use your instructor's exact exercise examples to prepare for the actual exam.</div>
+</div>
+</section>
+</main>
+<footer>Information Management • Personal study reviewer</footer>
+<script>
+const questions = [
+{type:"mc",q:"In a 1:M relationship, where is the foreign key normally placed?",a:["In the table on the many side","In the table on the one side","In a new table in every case","In a separate database"],c:0,e:"The primary key from the one side is stored as a foreign key in the many-side table."},
+{type:"mc",q:"How is an M:N relationship commonly represented in the relational model?",a:["By placing a foreign key in only one table","By creating an associative table with both foreign keys","By deleting one of the entities","By combining every attribute into one column"],c:1,e:"An M:N relationship is resolved through an associative table that references both participating entities."},
+{type:"mc",q:"What should be done with a composite attribute when creating relational columns?",a:["Store it as a list in one cell","Remove it completely","Break it into its simple components","Turn every component into a separate database"],c:2,e:"A composite attribute is represented by its component attributes, such as Street, City, and ZIP."},
+{type:"mc",q:"How is a multivalued attribute usually mapped?",a:["As a separate table linked to the original entity","As a comment in the database","As a duplicate primary key","As a view only"],c:0,e:"A multivalued attribute gets its own table, which includes the original entity's primary key as a foreign key."},
+{type:"mc",q:"A weak entity's primary key commonly includes which combination?",a:["Only a random value","The owner's primary key and the weak entity's partial identifier","Only a non-key attribute","The primary keys of every table in the database"],c:1,e:"A weak entity is identified through its owner and its partial identifier."},
+{type:"tf",q:"For a 1:M relationship, the foreign key is normally placed in the many-side table.",a:["True","False"],c:0,e:"The many-side table stores the primary key of the one-side table as a foreign key."},
+{type:"mc",q:"A relationship where an entity is related to itself is called what?",a:["Ternary","Binary","Unary or recursive","Associative"],c:2,e:"A unary relationship connects an entity type to itself."},
+{type:"mc",q:"What is commonly created to represent a ternary relationship?",a:["A separate table with foreign keys to all three participating entities","A table with only one of the entities","A multivalued column","A view without references"],c:0,e:"A ternary relationship involves three entity types and is mapped using a separate relation referencing all three."},
+{type:"tf",q:"An M:N relationship can always be represented correctly by placing one foreign key in just one of the two original tables.",a:["True","False"],c:1,e:"A direct single foreign key cannot represent all combinations in an M:N relationship; an associative table is used."},
+{type:"mc",q:"What does the functional dependency A → B mean?",a:["B determines A in every case","A and B must be primary keys","A determines the value of B","A and B cannot appear in one table"],c:2,e:"A → B means the value of A determines the value of B."},
+{type:"mc",q:"Which condition is required for 1NF?",a:["Each cell contains an atomic value","Every table must have exactly two keys","There are no foreign keys","All tables must contain the same columns"],c:0,e:"1NF requires atomic values and no repeating groups or lists within a field."},
+{type:"mc",q:"A table has a composite primary key. A non-key attribute depends on only one part of that key. What issue is present?",a:["Transitive dependency","Partial dependency","Multivalued attribute","Referential integrity"],c:1,e:"A non-key attribute depending on only part of a composite key is a partial dependency."},
+{type:"mc",q:"What does 2NF require in addition to 1NF?",a:["No foreign keys","No primary key","Every non-key attribute depends on the entire primary key","Every attribute must be numeric"],c:2,e:"2NF removes partial dependencies so non-key attributes depend on the whole key."},
+{type:"mc",q:"A non-key attribute determines another non-key attribute. What kind of dependency may this indicate?",a:["Partial dependency","Transitive dependency","Composite attribute","Unary relationship"],c:1,e:"A non-key attribute determining another non-key attribute indicates a transitive dependency."},
+{type:"mc",q:"What does 3NF require?",a:["1NF only","2NF and no transitive dependencies","No primary key","Every table must have one column"],c:1,e:"3NF builds on 2NF and removes transitive dependencies of non-key attributes."},
+{type:"tf",q:"A partial dependency is associated with a non-key attribute depending on only part of a composite key.",a:["True","False"],c:0,e:"That is the definition of a partial dependency."},
+{type:"id",q:"Name the normal form that requires one atomic value in each cell.",answers:["1NF","first normal form","first nf"],e:"1NF (First Normal Form) requires atomic values and no repeating groups."},
+{type:"id",q:"What SQL command is used to change existing row values?",answers:["UPDATE"],e:"UPDATE changes values in existing rows, usually with SET and a WHERE condition."},
+{type:"id",q:"What SQL command removes selected rows from a table?",answers:["DELETE","DELETE FROM"],e:"DELETE FROM removes rows. A WHERE condition selects which rows to remove."},
+{type:"mc",q:"Which SQL statement correctly creates a table named Courses with CourseID as its primary key?",a:["CREATE Courses (CourseID INT PRIMARY KEY);","CREATE TABLE Courses (CourseID INT PRIMARY KEY);","MAKE TABLE Courses (CourseID INT);","TABLE Courses CREATE (CourseID);"],c:1,e:"The correct structure is CREATE TABLE table_name (column definition, ...);"},
+{type:"mc",q:"Which clause filters rows based on a condition?",a:["ORDER BY","WHERE","VALUES","REFERENCES"],c:1,e:"WHERE specifies the condition rows must satisfy."},
+{type:"mc",q:"In a LIKE pattern, what does the percent sign (%) represent?",a:["Exactly one character","A number only","Zero or more characters","A space only"],c:2,e:"% matches zero or more characters in a LIKE pattern."},
+{type:"mc",q:"Which pattern finds names that start with the letter A?",a:["LIKE '%A'","LIKE '_A'","LIKE 'A%'","LIKE '%A%'"],c:2,e:"A% means the value begins with A and may have any number of characters after it."},
+{type:"mc",q:"What is a view?",a:["A virtual table based on a SELECT query","A physical copy of the computer screen","A command that deletes a table","A type of primary key"],c:0,e:"A view is a virtual table based on a SELECT query."},
+{type:"mc",q:"Which command changes a table's structure, such as adding or dropping a column?",a:["UPDATE","ALTER TABLE","DELETE","SELECT"],c:1,e:"ALTER TABLE changes a table definition. Options include ADD, MODIFY, and DROP."}
+];
+const $=id=>document.getElementById(id);
+let quiz=[],index=0,score=0,answered=false,results=[];
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function typeName(t){return t==="mc"?"Multiple Choice":t==="tf"?"True or False":"Identification"}
+function startQuiz(){quiz=shuffle(questions).map(q=>{let z={...q};if(q.type==="mc"){let opts=q.a.map((v,i)=>({v,ok:i===q.c}));z.opts=shuffle(opts)}else if(q.type==="tf"){let opts=q.a.map((v,i)=>({v,ok:i===q.c}));z.opts=opts}return z});index=0;score=0;results=[];$("result").classList.add("hidden");$("quiz").querySelector(".panel").classList.remove("hidden");render()}
+function render(){answered=false;let q=quiz[index];$("qcount").textContent=`Question ${index+1} of ${quiz.length}`;$("qtype").textContent=typeName(q.type);$("progress").style.width=`${index/quiz.length*100}%`;$("question").textContent=q.q;$("feedback").className="feedback hidden";$("feedback").textContent="";$("checkBtn").classList.remove("hidden");$("checkBtn").disabled=false;$("nextBtn").classList.add("hidden");let area=$("answerArea");area.innerHTML="";
+if(q.type==="id"){let inp=document.createElement("input");inp.type="text";inp.id="typedAnswer";inp.placeholder="Type your answer here";inp.autocomplete="off";area.appendChild(inp)}
+else{let opts=document.createElement("div");opts.className="options";q.opts.forEach((o,i)=>{let lab=document.createElement("label");lab.className="option";let inp=document.createElement("input");inp.type="radio";inp.name="answer";inp.value=i;let span=document.createElement("span");span.textContent=o.v;lab.append(inp,span);opts.appendChild(lab)});area.appendChild(opts)}
+}
+function check(){if(answered)return;let q=quiz[index],correct=false,chosen="";
+if(q.type==="id"){chosen=$("typedAnswer").value.trim().replace(/\s+/g," ").toLowerCase();if(!chosen){$("feedback").textContent="Please enter an answer first.";$("feedback").className="feedback bad";return}correct=q.answers.some(a=>a.toLowerCase()===chosen)}
+else{let selected=document.querySelector('input[name="answer"]:checked');if(!selected){$("feedback").textContent="Please select an answer first.";$("feedback").className="feedback bad";return}let n=Number(selected.value);chosen=q.opts[n].v;correct=q.opts[n].ok;document.querySelectorAll(".option").forEach((el,i)=>{el.classList.add(q.opts[i].ok?"correct":(i===n?"wrong":""));el.querySelector("input").disabled=true})}
+if(correct)score++;answered=true;results.push({q,correct,chosen});$("feedback").textContent=(correct?"Correct! ":"Not quite. ")+q.e;$("feedback").className="feedback "+(correct?"good":"bad");$("checkBtn").classList.add("hidden");$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=index===quiz.length-1?"See results":"Next question";if(q.type==="id")$("typedAnswer").disabled=true}
+function next(){if(index<quiz.length-1){index++;render()}else showResults()}
+function showResults(){$("progress").style.width="100%";$("quiz").querySelector(".panel").classList.add("hidden");let r=$("result");r.classList.remove("hidden");let pct=Math.round(score/quiz.length*100);r.innerHTML=`<h2>Quiz complete!</h2><div class="score">${score}/${quiz.length}</div><p>${pct}% correct</p><p class="muted">Review the explanations below, then restart to get a new question order.</p><div class="progress-wrap"><div class="progress" style="width:${pct}%"></div></div><h3>Answer review</h3>`;results.forEach((x,i)=>{let d=document.createElement("div");d.className="review-item";let p=document.createElement("p");p.innerHTML=`<b>${i+1}. ${x.q.q}</b>`;let a=document.createElement("p");a.textContent=(x.correct?"✓ Correct":"✗ Incorrect")+" — "+(x.q.type==="id"?x.q.answers[0]:x.q.type==="tf"?x.q.a[x.q.c]:x.q.a[x.q.c]);let e=document.createElement("p");e.className="muted";e.textContent=x.q.e;d.append(p,a,e);r.appendChild(d)});let b=document.createElement("button");b.className="primary";b.textContent="Retake quiz";b.onclick=startQuiz;r.appendChild(b)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["study","quiz","tips"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="quiz"&&!quiz.length)startQuiz()}));
+$("checkBtn").addEventListener("click",check);$("nextBtn").addEventListener("click",next);$("restartBtn").addEventListener("click",startQuiz);
+</script>
+</body></html>
