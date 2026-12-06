@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Management | Interactive Practice Reviewer</title>
+<style>
+:root{--purple:#673ab7;--purple2:#ede7f6;--ink:#202124;--muted:#5f6368;--line:#dadce0;--bg:#f5f1fb;--white:#fff;--green:#137333;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,Helvetica,sans-serif;line-height:1.5}
+header{max-width:1100px;margin:28px auto 0;padding:0 22px}.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:30px;font-weight:500;margin:7px 0}header p{color:var(--muted);margin:4px 0 18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:18px}
+nav button{border:0;background:transparent;color:var(--muted);padding:13px 17px;cursor:pointer;border-bottom:3px solid transparent;font-size:14px}
+nav button.active{color:var(--purple);font-weight:bold;border-bottom-color:var(--purple)}
+main{max-width:1100px;margin:20px auto 60px;padding:0 22px}.panel{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px #0000000b}
+.panel.topline{border-top:7px solid var(--purple)}h2{font-size:23px;font-weight:500;margin:0 0 8px}h3{font-size:16px;margin:0 0 10px}p{margin:6px 0 12px}
+.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:4px 10px;background:var(--purple2);color:var(--purple);font-size:12px;margin:3px 3px 3px 0}
+button,.button{border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:#fff;color:var(--purple);cursor:pointer;font-size:14px}
+button:hover{background:#f7f3fc}button.primary{background:var(--purple);color:white;border-color:var(--purple)}button.primary:hover{background:#512da8}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{font:14px Arial;border:1px solid var(--line);border-radius:6px;padding:10px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}.field{margin:9px 0}.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tab{display:none}.tab.active{display:block}.notice{background:#f5f0fb;border-radius:7px;padding:11px 13px;color:#51369a;font-size:13px;margin:12px 0}
+.entity-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.entity-card{border:1px solid #b9a4dc;border-radius:8px;overflow:hidden;background:#fff}
+.entity-card strong{display:block;background:var(--purple2);padding:9px 11px;color:#4b2b87}
+.entity-card ul{list-style:none;margin:0;padding:8px 11px}.entity-card li{padding:3px 0;font-size:13px}
+.workspace{border:1px solid var(--line);border-radius:8px;min-height:260px;padding:14px;background-color:#fff;background-image:radial-gradient(#d9d2e5 1px,transparent 1px);background-size:20px 20px}
+.table-grid{display:flex;gap:13px;flex-wrap:wrap;align-items:flex-start}
+.dbtable{width:225px;border:1px solid #8e77b5;border-radius:8px;background:#fff;box-shadow:0 2px 5px #00000012;overflow:hidden}
+.dbtable .head{background:#f3eef9;padding:8px;display:flex;gap:5px}.dbtable .head input{font-weight:bold;padding:7px}
+.dbtable .attrs{padding:8px}.attrrow{display:grid;grid-template-columns:76px 1fr 22px;gap:5px;margin:5px 0;align-items:center}
+.attrrow input{padding:7px;font-size:12px}.attrrow select{padding:7px;font-size:12px}
+.attrrow button{padding:3px 5px;border:0}.dbtable .foot{padding:7px 9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.rel-chip{display:inline-block;padding:6px 9px;border-radius:5px;background:#eee7f7;margin:4px;font-size:12px}
+.answer{border-left:4px solid var(--green);background:#f0f7f1;padding:12px;margin-top:12px;white-space:pre-wrap;display:none}
+.feedback{padding:10px;border-radius:6px;margin-top:10px;display:none}.good{background:#e6f4ea;color:#137333}.bad{background:#fce8e6;color:#b3261e}
+.attribute-bank{border:2px dashed #c8b6e3;border-radius:8px;padding:12px;min-height:65px;display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:#eee7f7;color:#4d3285;border:1px solid #d3c4e8;border-radius:18px;padding:7px 10px;font-size:13px;cursor:grab;user-select:none}
+.chip:active{cursor:grabbing}.relation{border:1px solid #b9a4dc;border-radius:8px;padding:11px;background:#fff;min-width:230px;flex:1}
+.relation input{font-weight:bold;margin-bottom:8px}.dropzone{min-height:75px;border:2px dashed #d7cce7;border-radius:7px;padding:7px}
+.dropzone.over{background:#f6f0ff;border-color:var(--purple)}.placed{display:flex;justify-content:space-between;align-items:center;background:#f5f2f8;padding:5px 7px;border-radius:5px;margin:4px 0;font-size:12px}
+.placed select{width:80px;padding:4px;font-size:11px}.placed button{padding:2px 6px}
+.exercise{border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}.exercise h3{margin-bottom:6px}
+.sql-card{border:1px solid var(--line);border-radius:8px;padding:15px;margin:12px 0}.sql-card textarea{min-height:80px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){header{margin-top:18px}h1{font-size:25px}nav button{padding:10px 9px;font-size:13px}.panel{padding:15px}.dbtable{width:100%}.attrrow{grid-template-columns:74px 1fr 22px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Information Management • Study Workspace</div>
+<h1>Interactive Practice Reviewer</h1>
+<p>Practice converting EER diagrams into relational tables, normalizing data, and writing SQL syntax.</p>
+<nav>
+<button class="active" data-tab="overview">Overview</button>
+<button data-tab="eer">EERD → Tables</button>
+<button data-tab="norm">Normalization</button>
+<button data-tab="sql">SQL Written Practice</button>
+</nav>
+</header>
+<main>
+<section id="overview" class="tab active">
+ <div class="panel topline"><h2>Welcome to your practice workspace</h2><p>Use the tabs to work through each topic. The EERD section gives you the source entities first and a separate blank workspace for your relational model. Normalization lets you move attribute chips into relation boxes. SQL practice requires complete written statements.</p>
+ <div><span class="pill">EERD conversion</span><span class="pill">1NF • 2NF • 3NF</span><span class="pill">Written SQL</span></div></div>
+ <div class="grid">
+  <div class="panel"><h3>1. EERD to Relational Model</h3><p class="small">Read the given entities and relationship rules, then build the relational tables yourself.</p><button class="primary" onclick="showTab('eer')">Open EERD practice</button></div>
+  <div class="panel"><h3>2. Normalization</h3><p class="small">Move attributes into relation boxes and identify primary and foreign keys.</p><button class="primary" onclick="showTab('norm')">Open normalization</button></div>
+  <div class="panel"><h3>3. SQL Written Practice</h3><p class="small">Type complete SQL commands and reveal sample answers after attempting.</p><button class="primary" onclick="showTab('sql')">Open SQL practice</button></div>
+ </div>
+ <div class="panel"><h3>How to use the builders</h3><ol><li>Read the exercise and inspect the given source information.</li><li>Build your answer in the workspace; use PK, FK, or PK/FK where appropriate.</li><li>Use the checking button for structural feedback.</li><li>Reveal the sample solution only after trying.</li></ol><p class="small">Your work stays in this browser session. Refreshing the page resets the builders and typed answers.</p></div>
+</section>
+
+<section id="eer" class="tab">
+ <div class="panel topline"><div class="row between"><h2>EERD to Relational Model Builder</h2><span class="pill" id="eerCount">Exercise 1 of 6</span></div>
+ <div class="field"><label for="eerSelect">Choose an exercise</label><select id="eerSelect"></select></div>
+ <div id="eerPrompt"></div><div class="notice" id="eerRule"></div>
+ </div>
+ <div class="panel">
+  <h3>Given EERD information</h3><p class="small">These are the source entities and attributes from the exercise. Use them to create your relational tables below. They are not your answer tables.</p>
+  <div class="entity-list" id="sourceEntities"></div>
+  <div class="notice" id="eerRelationship"></div>
+ </div>
+ <div class="panel">
+  <div class="row between"><h3>Your relational model</h3><div class="row"><button onclick="addEerTable()">+ Add table</button><button onclick="resetEer()">Reset answer</button></div></div>
+  <p class="small">Create the tables that result from the EERD. Add the attributes, choose their key type, and connect related tables when needed.</p>
+  <div class="workspace"><div class="table-grid" id="eerTables"></div></div>
+  <div class="row" style="margin-top:12px"><button onclick="connectEer()">Connect tables</button><button class="primary" onclick="checkEer()">Check my mapping</button><button onclick="revealEer()">Show sample mapping</button></div>
+  <div id="eerConnect" class="field" style="display:none"></div><div id="eerFeedback" class="feedback"></div><div id="eerSample" class="answer"></div>
+ </div>
+ <div class="row between"><button onclick="moveEer(-1)">Previous exercise</button><button class="primary" onclick="moveEer(1)">Next exercise</button></div>
+</section>
+
+<section id="norm" class="tab">
+ <div class="panel topline"><h2>Normalization Table Builder</h2><p>Practice 1NF, 2NF, and 3NF by moving attributes into separate relation boxes. Then check that every attribute is placed and key roles are identified.</p>
+ <span class="pill">1NF: atomic values</span><span class="pill">2NF: no partial dependencies</span><span class="pill">3NF: no transitive dependencies</span></div>
+ <div class="panel">
+  <div class="row between"><h3>Choose an exercise</h3><select id="normSelect" style="max-width:340px" onchange="loadNorm()"><option value="guided">Guided practice — Order details</option><option value="worksheet">Class worksheet — Orders</option></select></div>
+  <div class="notice" id="normFD"></div>
+  <div class="row"><button class="primary" onclick="addRelation()">+ Add relation</button><button onclick="resetNorm()">Reset</button><button onclick="checkNorm()">Check decomposition</button><button onclick="showNormSample()">Show sample layout</button></div>
+  <p class="small">Drag an attribute chip into a relation box. On touch devices, you can tap a chip and then tap a relation box. Choose a key type for each attribute. Rename relation boxes or remove them as needed.</p>
+  <h3>Available attributes</h3><div class="attribute-bank" id="attributeBank"></div>
+  <h3 style="margin-top:18px">Your relations</h3><div class="table-grid" id="relations"></div>
+  <div id="normFeedback" class="feedback"></div><div id="normSample" class="answer"></div>
+ </div>
+ <div class="panel"><h3>Normalization reminders</h3><ul><li><b>1NF:</b> each cell contains one atomic value; no repeating groups.</li><li><b>2NF:</b> meet 1NF and remove partial dependencies on part of a composite key.</li><li><b>3NF:</b> meet 2NF and remove transitive dependencies between non-key attributes.</li></ul><p class="small">For the class worksheet, the PDF gives the sample table layouts but does not state all functional dependencies. The checker therefore checks completeness and key labels, not an invented official dependency answer.</p></div>
+</section>
+
+<section id="sql" class="tab">
+ <div class="panel topline"><h2>SQL Syntax — Written Answers</h2><p>Type the complete SQL statement for each task. These are written exercises, not multiple choice. Use the reveal button only after attempting the command.</p></div>
+ <div id="sqlExercises"></div>
+</section>
+</main>
+<footer>Information Management • Interactive study practice</footer>
+<script>
+const $=id=>document.getElementById(id);
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+const eerExercises=[
+{title:"Regular entity + composite attribute",prompt:"A CUSTOMER entity has CustomerID (identifier), CustomerName, and a composite Address attribute made of Street, City, and PostalCode. Convert it into a relation.",rule:"Regular entity → one relation. Simple attributes become columns. Replace a composite attribute with its simple component attributes.",entities:[["CUSTOMER",["CustomerID (identifier)","CustomerName","Address (Street, City, PostalCode)"]]],rel:"No relationship is specified in this exercise.",sample:"CUSTOMER(CustomerID PK, CustomerName, Street, City, PostalCode)"},
+{title:"One-to-many relationship",prompt:"A DEPARTMENT employs many EMPLOYEES. Each EMPLOYEE belongs to one DEPARTMENT. Department has DepartmentID and DepartmentName. Employee has EmployeeID and EmployeeName.",rule:"For a 1:M relationship, place the primary key from the 1-side as a foreign key in the many-side table.",entities:[["DEPARTMENT",["DepartmentID (identifier)","DepartmentName"]],["EMPLOYEE",["EmployeeID (identifier)","EmployeeName"]]],rel:"DEPARTMENT (1) — employs — (M) EMPLOYEE",sample:"DEPARTMENT(DepartmentID PK, DepartmentName)\nEMPLOYEE(EmployeeID PK, EmployeeName, DepartmentID FK)"},
+{title:"Many-to-many relationship",prompt:"A STUDENT can enroll in many COURSES, and each COURSE can have many STUDENTS. Student has StudentID and StudentName. Course has CourseID and CourseName.",rule:"For an M:N relationship, create an associative relation containing the primary keys of both entities. They commonly form a composite primary key.",entities:[["STUDENT",["StudentID (identifier)","StudentName"]],["COURSE",["CourseID (identifier)","CourseName"]]],rel:"STUDENT (M) — enrolls in — (N) COURSE",sample:"STUDENT(StudentID PK, StudentName)\nCOURSE(CourseID PK, CourseName)\nENROLLMENT(StudentID PK/FK, CourseID PK/FK)"},
+{title:"Multivalued attribute",prompt:"A CUSTOMER has CustomerID, CustomerName, and multiple PhoneNumbers. Convert the entity and its multivalued attribute.",rule:"Move a multivalued attribute into a separate relation. Include the original entity's primary key as a foreign key.",entities:[["CUSTOMER",["CustomerID (identifier)","CustomerName","PhoneNumbers (multivalued)"]]],rel:"One customer can have multiple phone numbers.",sample:"CUSTOMER(CustomerID PK, CustomerName)\nCUSTOMER_PHONE(CustomerID PK/FK, PhoneNumber PK)"},
+{title:"Weak entity",prompt:"A DEPENDENT is owned by an EMPLOYEE. Employee has EmployeeID and EmployeeName. Dependent has a partial identifier DependentName and attribute BirthDate.",rule:"Create a relation for the weak entity. Include the owner's primary key. The combined owner key and partial identifier identify each weak entity.",entities:[["EMPLOYEE",["EmployeeID (identifier)","EmployeeName"]],["DEPENDENT (weak)",["DependentName (partial identifier)","BirthDate"]]],rel:"Each DEPENDENT is associated with one EMPLOYEE.",sample:"EMPLOYEE(EmployeeID PK, EmployeeName)\nDEPENDENT(EmployeeID PK/FK, DependentName PK, BirthDate)"},
+{title:"One-to-one relationship",prompt:"Each PERSON has one PASSPORT, and each PASSPORT belongs to one PERSON. Person has PersonID and PersonName. Passport has PassportNo and IssueDate.",rule:"For a 1:1 relationship, place a foreign key in one of the relations, preferably on the side with total/mandatory participation when known. This exercise does not specify participation, so either placement may be justified.",entities:[["PERSON",["PersonID (identifier)","PersonName"]],["PASSPORT",["PassportNo (identifier)","IssueDate"]]],rel:"PERSON (1) — has — (1) PASSPORT. Mandatory participation is not specified.",sample:"PERSON(PersonID PK, PersonName)\nPASSPORT(PassportNo PK, IssueDate, PersonID FK UNIQUE)\nA justified alternative is PersonID as a UNIQUE FK in PERSON if the relationship constraints are defined that way."}
+];
+let eerIndex=0,eerTables=[],eerNextId=0;
+function initEer(){ $('eerSelect').innerHTML=eerExercises.map((e,i)=>`<option value="${i}">${i+1}. ${e.title}</option>`).join('');$('eerSelect').onchange=()=>{eerIndex=+$('eerSelect').value;renderEer();};renderEer();}
+function renderEer(){let e=eerExercises[eerIndex];$('eerCount').textContent=`Exercise ${eerIndex+1} of ${eerExercises.length}`;$('eerPrompt').textContent=e.prompt;$('eerRule').textContent=e.rule;$('eerRelationship').textContent=e.rel;$('sourceEntities').innerHTML=e.entities.map(([n,a])=>`<div class="entity-card"><strong>${n}</strong><ul>${a.map(x=>`<li>• ${x}</li>`).join('')}</ul></div>`).join('');resetEer();}
+function addEerTable(name='NEW_TABLE',attrs=[]){let t={id:++eerNextId,name,attrs:attrs.map(a=>({name:a,role:'Field'}))};eerTables.push(t);drawEer();}
+function drawEer(){ $('eerTables').innerHTML='';eerTables.forEach(t=>{let box=document.createElement('div');box.className='dbtable';box.innerHTML=`<div class="head"><input aria-label="Table name" value="${esc(t.name)}"><button title="Remove table">×</button></div><div class="attrs"></div><div class="foot">Choose PK / FK roles for each attribute</div>`;let head=box.querySelector('.head input');head.oninput=()=>t.name=head.value;box.querySelector('.head button').onclick=()=>{eerTables=eerTables.filter(x=>x.id!==t.id);drawEer();};let attrs=box.querySelector('.attrs');t.attrs.forEach((a,i)=>{let r=document.createElement('div');r.className='attrrow';r.innerHTML=`<select><option>Field</option><option>PK</option><option>FK</option><option>PK/FK</option></select><input value="${esc(a.name)}"><button>×</button>`;r.querySelector('select').value=a.role;r.querySelector('select').onchange=ev=>a.role=ev.target.value;r.querySelector('input').oninput=ev=>a.name=ev.target.value;r.querySelector('button').onclick=()=>{t.attrs.splice(i,1);drawEer();};attrs.append(r);});let add=document.createElement('button');add.textContent='+ Add attribute';add.style.margin='0 8px 8px';add.onclick=()=>{t.attrs.push({name:'NewAttribute',role:'Field'});drawEer();};box.append(add);$('eerTables').append(box);});}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetEer(){eerTables=[];eerNextId=0;let e=eerExercises[eerIndex];e.entities.forEach(([n])=>addEerTable(n,[]));$('eerFeedback').style.display='none';$('eerSample').style.display='none';$('eerConnect').style.display='none';}
+function moveEer(d){eerIndex=(eerIndex+d+eerExercises.length)%eerExercises.length;$('eerSelect').value=eerIndex;renderEer();}
+function connectEer(){let opts=eerTables.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('eerConnect').style.display='block';$('eerConnect').innerHTML=`<div class="row"><label>From <select id="fromT">${opts}</select></label><label>To <select id="toT">${opts}</select></label><button class="primary" onclick="saveConnection()">Add connection</button></div><div id="connections"></div>`;}
+let eerLinks=[];
+function saveConnection(){let a=+$('fromT').value,b=+$('toT').value;if(a===b){alert('Choose two different tables.');return;}eerLinks.push([a,b]);$('connections').innerHTML=eerLinks.map(([x,y])=>`<div class="rel-chip">${eerTables.find(t=>t.id===x)?.name||'?'} → ${eerTables.find(t=>t.id===y)?.name||'?'}</div>`).join('');}
+function checkEer(){let msg='';let all=eerTables.flatMap(t=>t.attrs.map(a=>a.role));if(!eerTables.length)msg='Add at least one relation.';else if(!all.includes('PK')&&!all.includes('PK/FK'))msg='Check that your model includes the required primary key(s).';else if(eerExercises[eerIndex].title.includes('many-to-many')&&!eerTables.some(t=>t.attrs.filter(a=>a.role==='PK/FK').length>=2))msg='For an M:N relationship, add an associative table with both participating keys marked PK/FK.';else msg='Your workspace has tables and key labels. Compare the table names, attributes, and key placement with the mapping rules and sample solution. This basic check cannot fully grade every possible valid mapping.';showFeedback('eerFeedback',msg,!msg.startsWith('Add')&&!msg.startsWith('Check')&&!msg.startsWith('For'));}
+function revealEer(){$('eerSample').textContent=eerExercises[eerIndex].sample;$('eerSample').style.display='block';}
+function showFeedback(id,msg,good){$(id).textContent=msg;$(id).className='feedback '+(good?'good':'bad');$(id).style.display='block';}
+function showNormSample(){let s=$('normSelect').value==='worksheet'?'The uploaded class worksheet shows these layouts:\n\n1NF: OrderID, OrderDate, CustomerID, CustomerName, ProductID, ProductName, SupplierName, Quantity, TotalPrice\n\n2NF:\nOrder Line(OrderID, ProductID, Quantity, TotalPrice)\nProduct Details(ProductID, ProductName, SupplierName)\nOrder Details(OrderID, OrderDate, CustomerID, CustomerName)\n\n3NF (as printed in the worksheet):\nOrderID, CustomerID, Quantity, TotalPrice\nCustomer(CustomerID, CustomerName)\n\nNote: The worksheet does not show a complete product relation in its 3NF section or list the functional dependencies. This is a transcription of the provided layout, not a claim that the printed decomposition is complete.' :'ORDER(OrderID PK, CustomerID FK, OrderDate)\nCUSTOMER(CustomerID PK, CustomerName)\nORDER_LINE(OrderID PK/FK, ProductID PK/FK, Quantity)\nPRODUCT(ProductID PK, ProductName, SupplierID FK)\nSUPPLIER(SupplierID PK, SupplierName)\n\nFor this guided exercise, use the dependencies shown above the builder. This is a practice example, separate from the class worksheet.';$('normSample').textContent=s;$('normSample').style.display='block';}
+let normData=[],relations=[],relId=0,selectedChip=null;
+const guidedAttrs=['OrderID','OrderDate','CustomerID','CustomerName','ProductID','ProductName','SupplierID','SupplierName','Quantity'];
+const worksheetAttrs=['OrderID','CustomerID','CustomerName','ProductID','ProductName','SupplierName','OrderDate','Quantity','TotalPrice'];
+function loadNorm(){let w=$('normSelect').value==='worksheet';normData=(w?worksheetAttrs:guidedAttrs).map(x=>({name:x,placed:false}));relations=[];relId=0;selectedChip=null;$('normFD').textContent=w?'Source worksheet: the supplied PDF gives a single order/product table and sample 1NF, 2NF, and 3NF layouts. Functional dependencies are not explicitly listed in the PDF.':'Guided practice dependencies: OrderID → OrderDate, CustomerID; CustomerID → CustomerName; ProductID → ProductName, SupplierID; SupplierID → SupplierName; (OrderID, ProductID) → Quantity. Build relations that remove partial and transitive dependencies.';addRelation('RELATION_1');drawNorm();}
+function addRelation(name){relations.push({id:++relId,name:name||'RELATION_'+relId,attrs:[]});drawNorm();}
+function drawNorm(){let bank=$('attributeBank');bank.innerHTML='';normData.filter(a=>!a.placed).forEach(a=>{let c=document.createElement('span');c.className='chip';c.textContent=a.name;c.draggable=true;c.onclick=()=>{selectedChip=a.name;document.querySelectorAll('.chip').forEach(x=>x.style.outline='');c.style.outline='2px solid #673ab7';};c.ondragstart=e=>e.dataTransfer.setData('text/plain',a.name);bank.append(c);});
+let area=$('relations');area.innerHTML='';relations.forEach(r=>{let box=document.createElement('div');box.className='relation';box.innerHTML=`<input value="${esc(r.name)}" aria-label="Relation name"><div class="dropzone"></div><button class="smallbtn">Remove relation</button>`;box.querySelector('input').oninput=e=>r.name=e.target.value;let dz=box.querySelector('.dropzone');dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};dz.ondragleave=()=>dz.classList.remove('over');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');placeAttr(e.dataTransfer.getData('text/plain'),r.id);};dz.onclick=()=>{if(selectedChip){placeAttr(selectedChip,r.id);selectedChip=null;}};r.attrs.forEach((a,i)=>{let p=document.createElement('div');p.className='placed';p.innerHTML=`<span>${esc(a.name)}</span><select><option>Field</option><option>PK</option><option>FK</option><option>PK/FK</option></select><button>×</button>`;p.querySelector('select').value=a.role;p.querySelector('select').onchange=e=>a.role=e.target.value;p.querySelector('button').onclick=()=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false;r.attrs.splice(i,1);drawNorm();};dz.append(p);});box.querySelector('.smallbtn').onclick=()=>{r.attrs.forEach(a=>{let x=normData.find(z=>z.name===a.name);if(x)x.placed=false;});relations=relations.filter(x=>x.id!==r.id);drawNorm();};area.append(box);});}
+function placeAttr(name,id){let a=normData.find(x=>x.name===name),r=relations.find(x=>x.id===id);if(!a||!r||a.placed)return;a.placed=true;r.attrs.push({name,role:'Field'});$('normFeedback').style.display='none';$('normSample').style.display='none';drawNorm();}
+function resetNorm(){loadNorm();$('normFeedback').style.display='none';$('normSample').style.display='none';}
+function checkNorm(){let missing=normData.filter(a=>!a.placed).map(a=>a.name),empty=relations.filter(r=>!r.attrs.length);let all=relations.flatMap(r=>r.attrs);let keys=all.filter(a=>a.role==='PK'||a.role==='PK/FK');let msg;if(missing.length)msg='Not finished. Still in Available attributes: '+missing.join(', ');else if(empty.length)msg='Remove empty relation boxes or add attributes to them.';else if(!keys.length)msg='All attributes are placed, but no primary key has been marked. Mark the appropriate primary key(s).';else msg='All attributes have been assigned and at least one primary key is marked. Now verify that your decomposition follows the dependencies and normal form rules. For the class worksheet, use the sample layout as a reference because dependencies are not specified.';showFeedback('normFeedback',msg,!missing.length&&!empty.length&&keys.length>0);}
+const sqlTasks=[
+['CREATE TABLE','Create a table named Student with StudentID as an integer primary key, StudentName as VARCHAR(100), and Age as INT.',`CREATE TABLE Student (
+  StudentID INT PRIMARY KEY,
+  StudentName VARCHAR(100),
+  Age INT
+);`],
+['FOREIGN KEY','Create an Enrollment table with EnrollmentID as the primary key, StudentID as an integer, and a foreign key referencing Student(StudentID).',`CREATE TABLE Enrollment (
+  EnrollmentID INT PRIMARY KEY,
+  StudentID INT,
+  FOREIGN KEY (StudentID) REFERENCES Student(StudentID)
+);`],
+['UPDATE','Change the Age to 20 for the student whose StudentID is 101.',`UPDATE Student
+SET Age = 20
+WHERE StudentID = 101;`],
+['DELETE','Delete the student record whose StudentID is 101.',`DELETE FROM Student
+WHERE StudentID = 101;`],
+['SELECT with WHERE','Display StudentName and Age for students whose Age is greater than 18.',`SELECT StudentName, Age
+FROM Student
+WHERE Age > 18;`],
+['LIKE','Display all students whose StudentName starts with the letter A.',`SELECT *
+FROM Student
+WHERE StudentName LIKE 'A%';`],
+['CREATE VIEW','Create a view named AdultStudents showing StudentID and StudentName for students whose Age is at least 18.',`CREATE VIEW AdultStudents AS
+SELECT StudentID, StudentName
+FROM Student
+WHERE Age >= 18;`],
+['ALTER TABLE','Add an Email column with data type VARCHAR(100) to the Student table.',`ALTER TABLE Student
+ADD Email VARCHAR(100);`]
+];
+function renderSQL(){$('sqlExercises').innerHTML=sqlTasks.map((t,i)=>`<div class="sql-card"><div class="row between"><h3>${i+1}. ${t[0]}</h3><span class="pill">Written answer</span></div><p>${t[1]}</p><textarea id="sql${i}" placeholder="Write the complete SQL statement here..."></textarea><div class="row" style="margin-top:8px"><button onclick="revealSQL(${i})">Reveal sample answer</button><button onclick="clearSQL(${i})">Clear answer</button></div><div class="answer" id="sqlAns${i}"></div></div>`).join('');}
+function revealSQL(i){$('sqlAns'+i).textContent=sqlTasks[i][2];$('sqlAns'+i).style.display='block';}
+function clearSQL(i){$('sql'+i).value='';$('sqlAns'+i).style.display='none';}
+initEer();loadNorm();renderSQL();
+</script>
+</body></html>
