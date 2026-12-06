@@ -2,487 +2,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Information Management Reviewer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Management | Interactive Practice</title>
 <style>
-:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--line:#30343d;--text:#f1f2f5;--muted:#a5a9b4;--accent:#8ab4f8;--accent2:#c6dcff;--green:#81c995;--red:#f28b82;--yellow:#fdd663}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Arial,Helvetica,sans-serif}
-header{padding:30px 18px 24px;background:#17191e;border-bottom:1px solid var(--line)}
-.wrap{max-width:900px;margin:auto;padding:0 18px}
-.kicker{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:8px 0}
-.subtitle{color:var(--muted);margin:0;max-width:700px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 15px;border-radius:8px;cursor:pointer;font-weight:600}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#111827}
-main{max-width:900px;margin:24px auto;padding:0 18px 50px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:16px}
-h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:20px 0 7px;color:var(--accent2)}
-p{margin:8px 0}ul,ol{padding-left:22px}li{margin:5px 0}
-.muted{color:var(--muted)}.tag{display:inline-block;font-size:12px;color:var(--accent2);background:#263449;padding:3px 8px;border-radius:20px;margin:2px 4px 2px 0}
-code,pre{font-family:Consolas,monospace}code{background:#292d35;padding:2px 5px;border-radius:4px;color:#d7e6ff}
-pre{white-space:pre-wrap;background:#101216;border:1px solid var(--line);padding:14px;border-radius:8px;overflow:auto;color:#dce6f7;font-size:13px}
-.callout{border-left:3px solid var(--accent);padding:10px 14px;background:#202733;border-radius:0 8px 8px 0;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.mini{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:13px}
+:root{--purple:#673ab7;--purple-dark:#512da8;--lav:#f3edfb;--bg:#f0ebf8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--green:#137333;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--ink)}
+header{max-width:900px;margin:25px auto 0;padding:0 18px}
+.brand{font-size:12px;color:var(--purple);font-weight:700;letter-spacing:1.2px}
+h1{font-size:29px;font-weight:400;margin:5px 0}header p{color:var(--muted);margin:5px 0 16px}
+nav{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line)}
+nav button{border:0;background:transparent;padding:12px 16px;color:var(--muted);white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
+nav button.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:700}
+main{max-width:900px;margin:18px auto 60px;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:22px;margin:0 0 14px;box-shadow:0 1px 2px #0000000b}
+.hero{border-top:9px solid var(--purple);padding-top:19px}
+h2{font-weight:400;font-size:23px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 7px}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+button,.btn{font:inherit;border-radius:5px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:white;color:var(--purple-dark)}
+button.primary{background:var(--purple);color:#fff;border-color:var(--purple)}button.primary:hover{background:var(--purple-dark)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.spread{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:5px;padding:10px;background:#fff;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:82px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #d6c5f0;border-color:var(--purple)}
+.tag{display:inline-block;padding:3px 8px;background:var(--lav);color:var(--purple-dark);border-radius:20px;font-size:12px;margin:2px}
+.progress{height:7px;background:#eee;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--purple);width:0;transition:width .2s}
+.feedback{margin-top:10px;padding:12px;border-radius:6px;background:#f7f7f7;border-left:4px solid #999}
+.feedback.good{background:#eaf4ed;border-color:var(--green)}.feedback.bad{background:#fceeee;border-color:var(--red)}
 .hidden{display:none!important}
-.progress-wrap{height:7px;background:#30343d;border-radius:9px;overflow:hidden;margin:12px 0 18px}
-.progress{height:100%;width:0;background:var(--accent);transition:width .2s}
-.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
-.question{font-size:19px;font-weight:700;margin:14px 0}
-.options{display:grid;gap:9px;margin:16px 0}
-.option{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;background:#20232a;cursor:pointer}
-.option:hover{border-color:#7589a8}.option input{margin-top:5px;accent-color:var(--accent)}
-.option.correct{border-color:var(--green);background:#1d3027}.option.wrong{border-color:var(--red);background:#342323}
-input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#101216;color:var(--text);font-size:15px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-button.primary,button.secondary{padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-button.primary{background:var(--accent);border:1px solid var(--accent);color:#111827}
-button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.feedback{margin-top:14px;padding:12px;border-radius:8px;background:#202733;border:1px solid var(--line)}
-.feedback.good{border-color:#426d51}.feedback.bad{border-color:#804a4a}
-.score{font-size:42px;font-weight:bold;color:var(--accent)}
-.review-item{border-top:1px solid var(--line);padding:13px 0}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
-@media(max-width:600px){.panel{padding:16px}.tab{flex:1}.question{font-size:17px}}
+.option{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:6px;margin:7px 0;cursor:pointer}
+.option:has(input:checked){border-color:var(--purple);background:#faf7ff}
+.option input{margin-top:4px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}th{background:#f6f3fa}
+.code{font-family:Consolas,monospace;background:#f6f6f6;padding:2px 5px;border-radius:3px}
+.workspace{position:relative;min-height:450px;border:1px solid var(--line);border-radius:8px;overflow:auto;background-color:#fff;background-image:radial-gradient(#ddd6e7 1px,transparent 1px);background-size:20px 20px}
+.board{position:relative;width:100%;min-width:700px;height:450px}
+.wirelayer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.entity{position:absolute;z-index:2;width:210px;background:white;border:1px solid #8c7aa8;border-radius:7px;box-shadow:0 2px 7px #30204b1a;cursor:grab;user-select:none;touch-action:none}
+.entity.dragging{cursor:grabbing;opacity:.94}.entity.selected{outline:3px solid #c8b5e6}
+.entity-head{display:flex;justify-content:space-between;align-items:center;background:#eee7f7;padding:8px 10px;color:#45277d;font-weight:bold;border-bottom:1px solid #d8cce8}
+.entity-head input{width:145px;font-size:13px;font-weight:bold;padding:4px}
+.entity-body{padding:7px 10px}.field{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #f0edf3;font-size:12px}
+.field:last-child{border:0}.field input[type=text]{min-width:0;width:100%;padding:4px;border:0;border-bottom:1px dotted #ccc;font-size:12px}
+.keyselect{width:68px;padding:4px;font-size:11px}.field .remove{padding:1px 5px;color:#777;border:0}
+.wire{stroke:#6b7280;stroke-width:2.3;fill:none;pointer-events:stroke;cursor:pointer}.wire:hover{stroke:var(--purple);stroke-width:4}
+.wiretext{font:12px Arial;fill:var(--purple-dark);text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:4px}
+.status{background:#f5f0fa;color:#512da8;padding:9px 12px;border-radius:6px;font-size:13px;margin:10px 0}
+.task{padding:13px;border:1px solid var(--line);border-radius:7px;margin:9px 0}
+.task label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.dropzone{border:2px dashed #c9bfd7;border-radius:7px;min-height:75px;padding:8px;background:#fcfbfe}
+.chip{display:inline-block;background:#eee7f7;color:#45277d;border:1px solid #d7c9e8;padding:6px 9px;border-radius:5px;margin:4px;cursor:grab;font-size:13px}
+.chip.used{opacity:.3;cursor:not-allowed}.chip:focus{outline:2px solid var(--purple)}
+.answerline{padding:8px;border-bottom:1px solid #eee;font-family:Consolas,monospace;font-size:13px}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+@media(max-width:600px){header{margin-top:15px}h1{font-size:24px}.card{padding:16px}main{padding:0 12px}.board{height:470px}}
 </style>
-
-<style>
-:root{--bg:#f0ebf8;--panel:#fff;--panel2:#f8f7fb;--line:#dadce0;--text:#202124;--muted:#5f6368;--accent:#673ab7;--accent2:#512da8;--green:#188038;--red:#d93025}
-body{background:var(--bg);color:var(--text);font:15px/1.55 Arial,Helvetica,sans-serif}
-header{background:transparent;border:0;padding:26px 18px 12px}
-header .wrap{max-width:770px}
-.kicker{display:none}
-h1{font-size:30px;font-weight:400;color:#202124;margin:0 0 7px}
-.subtitle{font-size:14px;color:#5f6368}
-nav{margin-top:18px;border-bottom:1px solid #dadce0;gap:4px}
-.tab{border:0;border-radius:6px 6px 0 0;background:transparent;color:#5f6368;padding:12px 18px}
-.tab.active{background:transparent;color:var(--accent);border-bottom:3px solid var(--accent)}
-main{max-width:770px;margin:12px auto;padding:0 18px 55px}
-.panel,.form-card,.form-intro{background:#fff;border:1px solid #dadce0;border-radius:9px;padding:24px;margin-bottom:13px;box-shadow:0 1px 2px rgba(60,64,67,.08)}
-.panel:first-child{border-top:8px solid var(--accent)}
-h2{font-size:23px;font-weight:400;margin:0 0 12px}
-h3{font-size:16px;font-weight:600;color:#202124;margin:22px 0 8px}
-p{color:#3c4043}
-.muted{color:#5f6368}
-.tag{background:#f1ebfa;color:#512da8;border-radius:4px}
-.mini{background:#faf9fc;border:1px solid #e5e1ec}
-.callout{background:#f5f0fa;border-left-color:var(--accent);color:#3c4043}
-pre{background:#f8f9fa;color:#202124;border-color:#dadce0}
-code{background:#f1f3f4;color:#202124}
-textarea,input[type=text]{width:100%;border:0;border-bottom:1px solid #dadce0;border-radius:0;background:transparent;color:#202124;padding:12px 2px;font:15px Arial;resize:vertical}
-textarea:focus,input[type=text]:focus{outline:none;border-bottom:2px solid var(--accent)}
-button.primary{background:var(--accent);border-color:var(--accent);color:white}
-button.secondary{background:white;border:1px solid #dadce0;color:var(--accent)}
-button.secondary:hover,.tab:hover{background:#f6f1fb}
-.feedback{background:#f8f9fa;border-color:#dadce0;color:#202124}
-footer{color:#777}
-.form-intro{padding:0;overflow:hidden}
-.form-cover{height:10px;background:var(--accent)}
-.form-title{padding:23px 24px 18px}
-.form-title h2{font-size:27px;margin:5px 0}
-.form-eyebrow{font-size:11px;font-weight:bold;letter-spacing:1px;color:var(--accent)}
-.form-title p{margin-bottom:0}
-.form-card{border-left:5px solid transparent}
-.diagram-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.diagram-status{background:#f5f0fa;color:#512da8;padding:9px 12px;border-radius:6px;font-size:13px;margin-bottom:12px}
-.diagram-stage{height:560px;position:relative;overflow:auto;border:1px solid #dadce0;border-radius:8px;background-color:#fff;background-image:radial-gradient(#d7d2df 1px,transparent 1px);background-size:20px 20px;min-width:100%}
-.diagram-svg{position:absolute;inset:0;z-index:1;overflow:visible}
-.connector-line{stroke:#6b7280;stroke-width:2.2;cursor:pointer}
-.connector-line:hover{stroke:#673ab7;stroke-width:4}
-.connector-label{font:600 12px Arial;fill:#512da8;text-anchor:middle;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.diagram-node{position:absolute;z-index:2;width:205px;background:white;border:1px solid #8c7aa8;border-radius:7px;box-shadow:0 2px 7px rgba(40,30,60,.14);cursor:grab;touch-action:none;user-select:none}
-.diagram-node:active{cursor:grabbing}
-.node-head{display:flex;align-items:center;justify-content:space-between;background:#eee7f7;color:#45277d;font-weight:bold;font-size:13px;padding:9px 11px;border-bottom:1px solid #d8cce8}
-.node-delete{border:0;background:transparent;color:#6b5b7c;font-size:19px;line-height:1;cursor:pointer;padding:0 3px}
-.node-fields{padding:7px 11px;font-size:13px;color:#3c4043}
-.node-fields div{padding:4px 0;border-bottom:1px solid #f0edf3}
-.node-fields div:last-child{border-bottom:0}
-.node-fields b{display:inline-block;min-width:43px;color:#673ab7;font-size:10px}
-.selected-node{outline:3px solid #673ab7}
-.active-tool{background:#ede7f6!important;border-color:#673ab7!important}
-.diagram-help{font-size:12px;color:#5f6368}
-@media(max-width:600px){header{padding-top:18px}h1{font-size:25px}.panel,.form-card{padding:17px}.tab{padding:10px 9px;font-size:13px}.diagram-stage{height:520px}.diagram-node{width:185px}}
-</style>
-
 </head>
 <body>
-<header><div class="wrap">
-<div class="kicker">Study guide + written exercises</div>
-<h1>Information Management Reviewer</h1>
-<p class="subtitle">EERD to Relational Model • Normalization • Written SQL Syntax</p>
-<nav>
-<button class="tab active" data-tab="study">Study Guide</button>
-<button class="tab" data-tab="written">Written Practice</button>
-<button class="tab" data-tab="diagram">EERD Builder</button>
-<button class="tab" data-tab="tips">Exam Tips</button>
-</nav>
-</div></header>
+<header>
+  <div class="brand">INFORMATION MANAGEMENT • STUDY WORKSPACE</div>
+  <h1>Interactive Practice Reviewer</h1>
+  <p>Practice converting EER diagrams into relational tables and normalizing data. Write SQL syntax in the separate written section.</p>
+  <nav>
+    <button class="active" data-tab="start">Overview</button>
+    <button data-tab="mapping">EERD → Tables</button>
+    <button data-tab="normal">Normalization</button>
+    <button data-tab="sql">SQL Written Practice</button>
+  </nav>
+</header>
 <main>
-<section id="study">
-<div class="panel">
-<h2>What to focus on</h2>
-<p>The exam reviewer identifies three main areas. Use the Google Classroom exercises as the main practice material for EERD conversion and normalization. For SQL, practice writing the syntax correctly by hand.</p>
-<div><span class="tag">EERD conversion</span><span class="tag">1NF, 2NF, 3NF</span><span class="tag">SQL syntax</span></div>
-</div>
-<div class="panel">
-<h2>1. EERD to Relational Model</h2>
-<p>When converting an Enhanced Entity-Relationship Diagram (EERD) into relational tables, identify the entities, attributes, keys, and relationships first.</p>
-<h3>Basic conversion rules</h3>
-<div class="grid">
-<div class="mini"><b>Regular entity</b><p>Make one table. Its attributes become columns, and its identifier becomes the primary key.</p></div>
-<div class="mini"><b>Composite attribute</b><p>Break it into its simple components. Example: Address may become Street, City, and ZIP.</p></div>
-<div class="mini"><b>Multivalued attribute</b><p>Create a separate table. Include the original entity's primary key as a foreign key.</p></div>
-<div class="mini"><b>Weak entity</b><p>Create a separate table. Its primary key commonly combines its partial identifier with the owner's primary key.</p></div>
-<div class="mini"><b>Derived attribute</b><p>Usually calculated from other stored data, so it does not normally need its own stored column.</p></div>
-<div class="mini"><b>Associative entity</b><p>Create a table for it and connect it to the participating entities using foreign keys.</p></div>
-</div>
-<h3>Relationship mapping</h3>
-<ul>
-<li><b>1:1:</b> Place a foreign key in one of the tables, commonly on the optional/mandatory side according to the participation rules. Add a uniqueness constraint when needed to preserve one-to-one.</li>
-<li><b>1:M:</b> Put the primary key from the “1” side as a foreign key in the “many” side table.</li>
-<li><b>M:N:</b> Create a new associative table. Store both entities' primary keys as foreign keys; together they commonly form a composite primary key.</li>
-<li><b>Unary (recursive):</b> An entity relates to itself. For a 1:M relationship, a self-referencing foreign key can be placed in the same table. For M:N, create a separate associative table.</li>
-<li><b>Ternary:</b> Create a separate table containing foreign keys that refer to all three participating entities.</li>
-</ul>
-<h3>Quick example: M:N</h3>
-<p>One student can enroll in many courses, and one course can have many students. The relationship needs its own table.</p>
-<pre>STUDENT(StudentID, StudentName)
-COURSE(CourseID, CourseName)
-ENROLLMENT(StudentID, CourseID, DateEnrolled)
-
-ENROLLMENT.StudentID → STUDENT.StudentID
-ENROLLMENT.CourseID  → COURSE.CourseID
-Primary key: (StudentID, CourseID)</pre>
-<div class="callout"><b>Remember:</b> A foreign key connects tables. In a 1:M relationship, the foreign key goes on the many side. In an M:N relationship, make a bridge/associative table.</div>
-</div>
-<div class="panel">
-<h2>2. Normalization</h2>
-<p>Normalization organizes data into related tables to reduce unnecessary repetition and avoid data problems.</p>
-<h3>Why normalize?</h3>
-<div class="grid">
-<div class="mini"><b>Insertion anomaly</b><p>Difficulty adding a fact without adding unrelated data.</p></div>
-<div class="mini"><b>Update anomaly</b><p>The same fact appears in multiple rows and must be changed in several places.</p></div>
-<div class="mini"><b>Deletion anomaly</b><p>Deleting one record accidentally removes another useful fact.</p></div>
-</div>
-<h3>Functional dependency</h3>
-<p><code>A → B</code> means the value of A determines the value of B. A is the determinant; B depends on A.</p>
-<h3>The normal forms</h3>
-<div class="mini"><b>1NF — First Normal Form</b><ul><li>Each cell contains one atomic value.</li><li>No repeating groups or lists stored in one field.</li><li>Each row can be identified uniquely.</li></ul><p><b>Memory cue:</b> One value per cell.</p></div>
-<div class="mini" style="margin-top:10px"><b>2NF — Second Normal Form</b><ul><li>Must already be in 1NF.</li><li>Every non-key attribute depends on the entire primary key.</li><li>No partial dependency on only part of a composite key.</li></ul><p><b>Memory cue:</b> Whole key, not part of the key.</p></div>
-<div class="mini" style="margin-top:10px"><b>3NF — Third Normal Form</b><ul><li>Must already be in 2NF.</li><li>No transitive dependency of non-key attributes on the primary key.</li><li>Non-key attributes should depend on the key, the whole key, and nothing but the key.</li></ul><p><b>Memory cue:</b> No non-key attribute depending on another non-key attribute.</p></div>
-<h3>How to solve a normalization exercise</h3>
-<ol>
-<li>Identify the primary key (single or composite).</li>
-<li>Check 1NF: look for lists, repeating groups, or non-atomic values.</li>
-<li>Check 2NF: if the key is composite, check whether a non-key attribute depends on only part of it.</li>
-<li>Check 3NF: check whether a non-key attribute determines another non-key attribute.</li>
-<li>Separate the data into tables and keep the needed primary key/foreign key connections.</li>
-</ol>
-<div class="callout"><b>Important:</b> A partial dependency is relevant when a key has multiple attributes. A transitive dependency involves a non-key attribute determining another non-key attribute.</div>
-</div>
-<div class="panel">
-<h2>3. SQL Syntax</h2>
-<p>These are the SQL commands explicitly listed in the exam reviewer. Practice writing the punctuation and keywords accurately.</p>
-<h3>CREATE TABLE</h3>
-<pre>CREATE TABLE Students (
-    StudentID INT PRIMARY KEY,
-    StudentName VARCHAR(100),
-    Age INT
-);</pre>
-<h3>FOREIGN KEY</h3>
-<pre>CREATE TABLE Enrollments (
-    EnrollmentID INT PRIMARY KEY,
-    StudentID INT,
-    FOREIGN KEY (StudentID)
-        REFERENCES Students(StudentID)
-);</pre>
-<h3>UPDATE</h3>
-<pre>UPDATE Students
-SET Age = 20
-WHERE StudentID = 1;</pre>
-<p class="muted">Use WHERE to target the intended row. Without WHERE, all rows may be updated.</p>
-<h3>DELETE</h3>
-<pre>DELETE FROM Students
-WHERE StudentID = 1;</pre>
-<p class="muted">Use WHERE to specify which row(s) to delete. Without WHERE, all rows in the table may be deleted.</p>
-<h3>SELECT with WHERE</h3>
-<pre>SELECT StudentName, Age
-FROM Students
-WHERE Age >= 18;</pre>
-<h3>LIKE operator</h3>
-<pre>SELECT *
-FROM Students
-WHERE StudentName LIKE 'A%';</pre>
-<ul><li><code>%</code> matches zero or more characters.</li><li><code>_</code> matches exactly one character.</li></ul>
-<p>Examples: <code>'A%'</code> starts with A; <code>'%son'</code> ends with son; <code>'%ann%'</code> contains ann; <code>'J_n'</code> has one character between J and n.</p>
-<h3>CREATE VIEW</h3>
-<pre>CREATE VIEW AdultStudents AS
-SELECT StudentID, StudentName
-FROM Students
-WHERE Age >= 18;</pre>
-<p>A view is a virtual table based on a SELECT query.</p>
-<h3>ALTER TABLE</h3>
-<pre>-- Add a column
-ALTER TABLE Students
-ADD Email VARCHAR(100);
-
--- Modify a column (MySQL)
-ALTER TABLE Students
-MODIFY Email VARCHAR(150);
-
--- Drop a column
-ALTER TABLE Students
-DROP COLUMN Email;</pre>
-<div class="callout"><b>Syntax checklist:</b> Check parentheses, commas, quotation marks, semicolons, table/column names, and SQL keywords. Text values use single quotation marks, for example <code>'Edward'</code>.</div>
-</div>
-</section>
-<section id="written" class="hidden">
-<div class="panel"><h2>Written Practice</h2><p class="muted">Write complete answers as you would on an actual written exam. This is not a multiple-choice quiz. Attempt each activity first, then reveal the sample answer to check your work.</p></div>
-<div class="panel"><h2>Activity 1 — EERD to Relational Model</h2>
-<h3>A. One-to-Many (1:M)</h3><p>A department has many employees. Each employee belongs to one department. Convert this relationship into relational tables and mark the PK and FK.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('ea')">Show sample answer</button><div id="ea" class="feedback hidden"><pre>DEPARTMENT(DepartmentID PK, DepartmentName)
-EMPLOYEE(EmployeeID PK, EmployeeName, DepartmentID FK)
-
-EMPLOYEE.DepartmentID references DEPARTMENT.DepartmentID</pre>The foreign key is placed on the many side.</div>
-<h3>B. Many-to-Many (M:N)</h3><p>A student can enroll in many courses, and a course can have many students. Convert the relationship into tables. Include EnrollmentDate.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('eb')">Show sample answer</button><div id="eb" class="feedback hidden"><pre>STUDENT(StudentID PK, StudentName)
-COURSE(CourseID PK, CourseName)
-ENROLLMENT(StudentID PK/FK, CourseID PK/FK, EnrollmentDate)
-
-Composite PK: (StudentID, CourseID)</pre>Use an associative table to resolve an M:N relationship.</div>
-<h3>C. Multivalued Attribute</h3><p>A customer can have multiple contact numbers. Convert this into relational tables.</p><textarea rows="4" placeholder="Write your tables here..."></textarea><button class="secondary" onclick="toggleAnswer('ec')">Show sample answer</button><div id="ec" class="feedback hidden"><pre>CUSTOMER(CustomerID PK, CustomerName)
-CUSTOMER_CONTACT(CustomerID PK/FK, ContactNumber PK)</pre>The multivalued attribute is stored in a separate table.</div>
-</div>
-<div class="panel"><h2>Activity 2 — Normalization (1NF, 2NF, 3NF)</h2><p><b>Based on the uploaded NORMALIZATION ACTIVITY.</b> The given table contains OrderID, CustomerID, CustomerName, ProductID, ProductName, SupplierName, OrderDate, Quantity, and TotalPrice. The exercise underlines OrderID and ProductID as the composite key.</p>
-<h3>Given table</h3><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:13px"><thead><tr><th style="border:1px solid #555;padding:6px">OrderID</th><th style="border:1px solid #555;padding:6px">CustomerID</th><th style="border:1px solid #555;padding:6px">CustomerName</th><th style="border:1px solid #555;padding:6px">ProductID</th><th style="border:1px solid #555;padding:6px">ProductName</th><th style="border:1px solid #555;padding:6px">SupplierName</th><th style="border:1px solid #555;padding:6px">OrderDate</th><th style="border:1px solid #555;padding:6px">Quantity</th><th style="border:1px solid #555;padding:6px">TotalPrice</th></tr></thead><tbody>
-<tr><td style="border:1px solid #555;padding:6px">01</td><td style="border:1px solid #555;padding:6px">101</td><td style="border:1px solid #555;padding:6px">Glenn</td><td style="border:1px solid #555;padding:6px">P021</td><td style="border:1px solid #555;padding:6px">Laptop</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-10</td><td style="border:1px solid #555;padding:6px">2</td><td style="border:1px solid #555;padding:6px">2000</td></tr>
-<tr><td style="border:1px solid #555;padding:6px">02</td><td style="border:1px solid #555;padding:6px">102</td><td style="border:1px solid #555;padding:6px">Ailene</td><td style="border:1px solid #555;padding:6px">P022</td><td style="border:1px solid #555;padding:6px">Mouse</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-10</td><td style="border:1px solid #555;padding:6px">1</td><td style="border:1px solid #555;padding:6px">50</td></tr>
-<tr><td style="border:1px solid #555;padding:6px">03</td><td style="border:1px solid #555;padding:6px">103</td><td style="border:1px solid #555;padding:6px">Glydel</td><td style="border:1px solid #555;padding:6px">P023</td><td style="border:1px solid #555;padding:6px">Laptop</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-11</td><td style="border:1px solid #555;padding:6px">1</td><td style="border:1px solid #555;padding:6px">1000</td></tr>
-<tr><td style="border:1px solid #555;padding:6px">04</td><td style="border:1px solid #555;padding:6px">104</td><td style="border:1px solid #555;padding:6px">Jeleen</td><td style="border:1px solid #555;padding:6px">P024</td><td style="border:1px solid #555;padding:6px">Phone</td><td style="border:1px solid #555;padding:6px">MobilePlus</td><td style="border:1px solid #555;padding:6px">2024-09-12</td><td style="border:1px solid #555;padding:6px">3</td><td style="border:1px solid #555;padding:6px">1500</td></tr>
-<tr><td style="border:1px solid #555;padding:6px">05</td><td style="border:1px solid #555;padding:6px">105</td><td style="border:1px solid #555;padding:6px">Arjonel</td><td style="border:1px solid #555;padding:6px">P025</td><td style="border:1px solid #555;padding:6px">Mouse</td><td style="border:1px solid #555;padding:6px">TechSupply</td><td style="border:1px solid #555;padding:6px">2024-09-12</td><td style="border:1px solid #555;padding:6px">5</td><td style="border:1px solid #555;padding:6px">250</td></tr>
-</tbody></table></div>
-<p class="muted">Instruction in the source activity: transform the given table into 1NF, 2NF, and 3NF.</p>
-<h3>Write your 1NF result</h3><p>Show the relation after checking atomic values and repeating groups.</p><textarea rows="5" placeholder="Write your 1NF table and identify its primary key..."></textarea><button class="secondary" onclick="toggleAnswer('n1')">Show guide</button><div id="n1" class="feedback hidden">The supplied rows already contain one value per cell. Keep the relation in 1NF and identify the composite key shown in the exercise: (OrderID, ProductID).</div>
-<h3>Write your 2NF decomposition</h3><p>Remove partial dependencies on only part of the composite key. Write each resulting table and mark PK/FK.</p><textarea rows="7" placeholder="Write your 2NF tables..."></textarea><button class="secondary" onclick="toggleAnswer('n2')">Show sample decomposition</button><div id="n2" class="feedback hidden"><pre>ORDERS(OrderID PK, CustomerID, CustomerName, OrderDate)
-PRODUCTS(ProductID PK, ProductName, SupplierName)
-ORDER_DETAILS(OrderID PK/FK, ProductID PK/FK, Quantity, TotalPrice)</pre>Order-level attributes depend on OrderID; product-level attributes depend on ProductID; Quantity and TotalPrice depend on the combined key.</div>
-<h3>Write your 3NF decomposition</h3><p>Remove transitive dependencies. Write the final tables and mark all PK/FK fields.</p><textarea rows="8" placeholder="Write your final 3NF tables..."></textarea><button class="secondary" onclick="toggleAnswer('n3')">Show sample decomposition</button><div id="n3" class="feedback hidden"><pre>CUSTOMERS(CustomerID PK, CustomerName)
-ORDERS(OrderID PK, CustomerID FK, OrderDate)
-PRODUCTS(ProductID PK, ProductName, SupplierName)
-ORDER_DETAILS(OrderID PK/FK, ProductID PK/FK, Quantity, TotalPrice)</pre>This sample assumes CustomerID → CustomerName, OrderID → CustomerID and OrderDate, ProductID → ProductName and SupplierName, and (OrderID, ProductID) → Quantity and TotalPrice. CustomerName is separated because it depends on CustomerID rather than directly on OrderID. Follow any additional dependency rules your instructor gave.</div>
-</div>
-<div class="panel"><h2>Activity 3 — Write the SQL Syntax</h2><p>Write the complete SQL statement for each task. Pay attention to parentheses, commas, quotation marks, semicolons, and SQL keywords.</p>
-<h3>A. CREATE TABLE</h3><p>Create Students(StudentID INT primary key, StudentName VARCHAR(100), Age INT).</p><textarea rows="4" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s1')">Show syntax</button><div id="s1" class="feedback hidden"><pre>CREATE TABLE Students (
-    StudentID INT PRIMARY KEY,
-    StudentName VARCHAR(100),
-    Age INT
-);</pre></div>
-<h3>B. FOREIGN KEY</h3><p>Create Enrollments with EnrollmentID as PK and StudentID as FK referencing Students(StudentID).</p><textarea rows="5" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s2')">Show syntax</button><div id="s2" class="feedback hidden"><pre>CREATE TABLE Enrollments (
-    EnrollmentID INT PRIMARY KEY,
-    StudentID INT,
-    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)
-);</pre></div>
-<h3>C. UPDATE</h3><p>Change the age to 20 for the student whose StudentID is 1.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s3')">Show syntax</button><div id="s3" class="feedback hidden"><pre>UPDATE Students
-SET Age = 20
-WHERE StudentID = 1;</pre></div>
-<h3>D. DELETE</h3><p>Delete the student whose StudentID is 1.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s4')">Show syntax</button><div id="s4" class="feedback hidden"><pre>DELETE FROM Students
-WHERE StudentID = 1;</pre></div>
-<h3>E. SELECT with WHERE</h3><p>Display StudentName and Age for students aged 18 or older.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s5')">Show syntax</button><div id="s5" class="feedback hidden"><pre>SELECT StudentName, Age
-FROM Students
-WHERE Age >= 18;</pre></div>
-<h3>F. LIKE</h3><p>Display all students whose name starts with A.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s6')">Show syntax</button><div id="s6" class="feedback hidden"><pre>SELECT *
-FROM Students
-WHERE StudentName LIKE 'A%';</pre></div>
-<h3>G. CREATE VIEW</h3><p>Create AdultStudents showing StudentID and StudentName for students aged 18 or older.</p><textarea rows="4" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s7')">Show syntax</button><div id="s7" class="feedback hidden"><pre>CREATE VIEW AdultStudents AS
-SELECT StudentID, StudentName
-FROM Students
-WHERE Age >= 18;</pre></div>
-<h3>H. ALTER TABLE</h3><p>Add Email VARCHAR(100) to Students.</p><textarea rows="3" placeholder="Write the SQL statement..."></textarea><button class="secondary" onclick="toggleAnswer('s8')">Show syntax</button><div id="s8" class="feedback hidden"><pre>ALTER TABLE Students
-ADD Email VARCHAR(100);</pre></div>
-</div></section>
-
-
-<section id="diagram" class="hidden">
-  <div class="form-intro">
-    <div class="form-cover"></div>
-    <div class="form-title">
-      <span class="form-eyebrow">INTERACTIVE WORKSPACE</span>
-      <h2>EERD Diagram Builder</h2>
-      <p>Build an entity-relationship diagram using table-shaped boxes and connectors, similar to a simple Miro board. Add entities, edit their attributes, drag them around, and connect them with labeled arrows.</p>
-    </div>
-  </div>
-  <div class="form-card">
-    <h3>Diagram controls</h3>
-    <p class="muted">Select <b>Connect boxes</b>, then click the first entity and the second entity. Drag a box to reposition it.</p>
-    <div class="diagram-toolbar">
-      <button class="primary" id="addEntity">＋ Add entity</button>
-      <button class="secondary" id="connectMode">↗ Connect boxes</button>
-      <button class="secondary" id="clearConnections">Clear connectors</button>
-      <button class="secondary" id="resetDiagram">Reset example</button>
-    </div>
-    <div id="diagramStatus" class="diagram-status">Ready. Add an entity or move the sample tables.</div>
-    <div class="diagram-stage" id="diagramStage">
-      <svg id="diagramSvg" class="diagram-svg" aria-hidden="true"></svg>
-      <div class="diagram-node" data-node="student" style="left:45px;top:55px">
-        <div class="node-head"><span>STUDENT</span><button class="node-delete" title="Delete entity">×</button></div>
-        <div class="node-fields"><div><b>PK</b> StudentID</div><div>StudentName</div><div>Email</div></div>
-      </div>
-      <div class="diagram-node" data-node="enrollment" style="left:360px;top:230px">
-        <div class="node-head"><span>ENROLLMENT</span><button class="node-delete" title="Delete entity">×</button></div>
-        <div class="node-fields"><div><b>PK, FK</b> StudentID</div><div><b>PK, FK</b> CourseID</div><div>EnrollmentDate</div></div>
-      </div>
-      <div class="diagram-node" data-node="course" style="left:690px;top:55px">
-        <div class="node-head"><span>COURSE</span><button class="node-delete" title="Delete entity">×</button></div>
-        <div class="node-fields"><div><b>PK</b> CourseID</div><div>CourseName</div><div>Units</div></div>
-      </div>
-    </div>
-    <p class="diagram-help">Tip: Click an entity box to edit its table name and fields. Use <b>PK</b> and <b>FK</b> labels in the fields to identify keys. Connector lines can be selected and removed.</p>
-  </div>
-  <div class="form-card">
-    <h3>How the sample relationship works</h3>
-    <p>STUDENT and COURSE have a many-to-many relationship. ENROLLMENT acts as the associative table, containing foreign keys to both tables. Its combined key can be <code>(StudentID, CourseID)</code>.</p>
-  </div>
+<section id="start">
+ <div class="card hero">
+  <h2>Welcome to your practice workspace</h2>
+  <p>This reviewer follows the topics in your Chapter 5 and Chapter 6 PPTs and the uploaded normalization activity.</p>
+  <div class="tag">Entity mapping</div><div class="tag">PK / FK</div><div class="tag">1:1 • 1:M • M:N</div><div class="tag">1NF • 2NF • 3NF</div>
+ </div>
+ <div class="card">
+  <h3>What is the uploaded “Turning Business Rule to ERD” PDF?</h3>
+  <p><b>Yes, it is related, but it is not itself the EERD-to-Relational-Model exercise.</b> It teaches how to identify entities and relationships from business rules, then determine minimum and maximum cardinalities and draw an ERD.</p>
+  <p>Your Chapter 6 PPT has the actual topic <b>“Transforming EER Diagrams into Relations”</b> (pages 12–44). That is the material for converting the entity/relationship diagram into tables.</p>
+  <p class="small">The builder below practices the Chapter 6 mapping rules. The business-rule PDF can help you understand where the entities and relationship cardinalities come from.</p>
+ </div>
+ <div class="card">
+  <h3>How to use this reviewer</h3>
+  <ol>
+   <li>Open <b>EERD → Tables</b> and solve each mapping task using the table builder.</li>
+   <li>Open <b>Normalization</b> and move attributes into the correct tables, then identify dependencies.</li>
+   <li>Open <b>SQL Written Practice</b> and type complete SQL commands.</li>
+  </ol>
+  <p class="small">Your work is checked in the browser. Some open-ended table designs are checked by required table/field/key rules rather than exact formatting.</p>
+ </div>
 </section>
 
-<section id="tips" class="hidden">
-<div class="panel"><h2>Exam Tips</h2>
-<ul>
-<li>For EERD conversion and normalization, prioritize the exercises uploaded in Google Classroom, as the exam reviewer specifically points to them as the main study materials.</li>
-<li>Practice mapping 1:1, 1:M, M:N, unary, and ternary relationships.</li>
-<li>For normalization, identify the key and dependencies before decomposing the table.</li>
-<li>For SQL, write each command from memory, then check every comma, parenthesis, quote, and semicolon.</li>
-<li>For UPDATE and DELETE, check whether the WHERE condition is present and correct.</li>
-<li>Practice writing the table structures, dependencies, and SQL commands without looking at the sample answers.</li>
-</ul>
-<div class="callout">This reviewer follows the supplied examination reviewer and related class reference materials. Use your instructor's exact exercise examples to prepare for the actual exam.</div>
-</div>
+<section id="mapping" class="hidden">
+ <div class="card hero">
+  <div class="spread"><h2>EERD to Relational Model Builder</h2><span class="tag" id="mapCount">Exercise 1 of 6</span></div>
+  <p id="mapPrompt">Convert the relationship into relational tables.</p>
+  <div class="progress"><span id="mapProgress"></span></div>
+  <div class="small" id="mapRule"></div>
+ </div>
+ <div class="card">
+  <div class="spread"><h3 id="mapTitle">Mapping exercise</h3><div class="row"><button id="mapPrev">Previous</button><button id="mapNext">Next exercise</button></div></div>
+  <div class="row" style="margin:8px 0 14px">
+   <button class="primary" id="addTable">＋ Add table</button>
+   <button id="connectTable">↗ Connect tables</button>
+   <button id="checkMap">Check my mapping</button>
+   <button id="resetMap">Reset exercise</button>
+  </div>
+  <div class="status" id="mapStatus">Drag table boxes to arrange them. Click a table to edit its name and attributes.</div>
+  <div class="workspace"><div class="board" id="mapBoard"><svg class="wirelayer" id="mapWires"></svg></div></div>
+  <p class="small">To edit a table, click its header or field. Use the key selector to mark each attribute as PK, FK, PK/FK, or a normal attribute. To connect tables, select Connect tables and click two boxes.</p>
+  <div id="mapFeedback" class="feedback hidden"></div>
+ </div>
+</section>
+
+<section id="normal" class="hidden">
+ <div class="card hero">
+  <h2>Normalization Table Builder</h2>
+  <p>Practice 1NF, 2NF, and 3NF by moving attributes into separate relation boxes. Then check your decomposition against the functional dependencies.</p>
+  <div class="tag">1NF: atomic values</div><div class="tag">2NF: no partial dependencies</div><div class="tag">3NF: no transitive dependencies</div>
+ </div>
+ <div class="card">
+  <div class="spread"><h3>Choose an exercise</h3><select id="normSelect"><option value="guided">Guided practice — Order details</option><option value="class">Uploaded activity — Orders table</option></select></div>
+  <div id="normBrief" class="muted"></div>
+  <div class="task"><b>Functional dependencies for guided practice</b><div id="fdText" class="small"></div></div>
+  <div class="row">
+   <button class="primary" id="newNormTable">＋ Add relation</button>
+   <button id="resetNorm">Reset</button>
+   <button id="checkNorm">Check decomposition</button>
+  </div>
+  <p class="small">Drag each attribute chip into a relation box. Choose a key type for each attribute. You can rename relation boxes and add or remove relations.</p>
+  <h3>Available attributes</h3>
+  <div id="attributePool" class="dropzone"></div>
+  <h3>Your relations</h3>
+  <div id="normTables" class="row" style="align-items:stretch"></div>
+  <div id="normFeedback" class="feedback hidden"></div>
+ </div>
+ <div class="card">
+  <h3>Normalization checkpoints</h3>
+  <p><b>1NF:</b> every attribute value is atomic; no multivalued or repeating groups.</p>
+  <p><b>2NF:</b> 1NF plus every non-key attribute depends on the entire primary key, not only part of a composite key.</p>
+  <p><b>3NF:</b> 2NF plus no transitive dependencies. A non-key determinant that determines another non-key attribute belongs in a separate relation.</p>
+ </div>
+</section>
+
+<section id="sql" class="hidden">
+ <div class="card hero"><h2>SQL Syntax — Written Answers</h2><p>Type the complete SQL statement. This section is written-based, not multiple choice. Use the reveal button only after attempting the command.</p></div>
+ <div id="sqlTasks"></div>
 </section>
 </main>
-<footer>Information Management • Personal study reviewer</footer>
+<footer>Information Management • Interactive study practice</footer>
 <script>
-const $ = id => document.getElementById(id);
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
-    ["study","written","diagram","tips"].forEach(id => $(id).classList.toggle("hidden", id !== button.dataset.tab));
-    if (button.dataset.tab === "diagram") requestAnimationFrame(drawConnectors);
-  });
-});
-function toggleAnswer(id){$(id).classList.toggle("hidden")}
-
-/* Simple drag-and-connect ERD board */
-const stage = $("diagramStage"), svg = $("diagramSvg");
-let nodes = [...stage.querySelectorAll(".diagram-node")], links = [
-  {from:"student",to:"enrollment",label:"1 : M"},
-  {from:"course",to:"enrollment",label:"1 : M"}
+const $=id=>document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));
+ ["start","mapping","normal","sql"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));
+ if(b.dataset.tab==="mapping")drawMapWires();
+}));
+/* EERD-to-relational mapping exercises. Rules follow Chapter 6 PPT, pp. 12-44. */
+const mappingExercises=[
+ {title:"Regular entity + composite attribute",prompt:"A CUSTOMER entity has CustomerID (identifier), CustomerName, and a composite Address attribute made of Street, City, and PostalCode. Convert it into a relation.",rule:"Regular entity → one relation. Simple attributes become columns. For a composite attribute, use its simple component attributes.",tables:[{name:"CUSTOMER",fields:[["CustomerID","PK"],["CustomerName",""],["Street",""],["City",""],["PostalCode",""]]}],hint:"The composite Address itself is not a column; use its component attributes."},
+ {title:"Multivalued attribute",prompt:"An EMPLOYEE can have multiple skills. EmployeeID identifies an employee. Convert the entity and its multivalued Skill attribute.",rule:"A multivalued attribute becomes a separate relation. Include the primary key of the owner entity as a foreign key.",tables:[{name:"EMPLOYEE",fields:[["EmployeeID","PK"],["EmployeeName",""]]},{name:"EMPLOYEE_SKILL",fields:[["EmployeeID","PK/FK"],["Skill","PK"]]}],hint:"The new relation uses EmployeeID plus Skill as a composite primary key in this example."},
+ {title:"Weak entity",prompt:"DEPENDENT is a weak entity owned by EMPLOYEE. EmployeeID identifies EMPLOYEE; DependentName is the partial identifier. DependentAge is another attribute.",rule:"A weak entity becomes a separate relation. Its primary key combines its partial identifier and the primary key of the identifying (strong) entity.",tables:[{name:"EMPLOYEE",fields:[["EmployeeID","PK"],["EmployeeName",""]]},{name:"DEPENDENT",fields:[["EmployeeID","PK/FK"],["DependentName","PK"],["DependentAge",""]]}],hint:"The weak entity's composite PK is (EmployeeID, DependentName)."},
+ {title:"Binary 1:M relationship",prompt:"One CUSTOMER may place many ORDERs. Each ORDER belongs to one CUSTOMER. Convert the entities and relationship.",rule:"For 1:M, the primary key on the one side becomes a foreign key on the many side.",tables:[{name:"CUSTOMER",fields:[["CustomerID","PK"],["CustomerName",""]]},{name:"ORDER",fields:[["OrderID","PK"],["OrderDate",""],["CustomerID","FK"]]}],hint:"CustomerID is a foreign key in ORDER, the many side."},
+ {title:"Binary M:N relationship",prompt:"STUDENTs enroll in COURSEs. A student can enroll in many courses and a course can have many students. EnrollmentDate belongs to the relationship.",rule:"For M:N, create a new relation. The two entity primary keys form its composite primary key and are foreign keys.",tables:[{name:"STUDENT",fields:[["StudentID","PK"],["StudentName",""]]},{name:"COURSE",fields:[["CourseID","PK"],["CourseName",""]]},{name:"ENROLLMENT",fields:[["StudentID","PK/FK"],["CourseID","PK/FK"],["EnrollmentDate",""]]}],hint:"ENROLLMENT resolves the M:N relationship; its composite PK is (StudentID, CourseID)."},
+ {title:"Unary 1:M relationship",prompt:"An EMPLOYEE may supervise many other employees. Each employee reports to at most one supervisor. Convert this unary 1:M relationship.",rule:"For unary 1:M, add a recursive foreign key in the same relation. It references that relation's own primary key.",tables:[{name:"EMPLOYEE",fields:[["EmployeeID","PK"],["EmployeeName",""],["SupervisorID","FK"]]}],hint:"SupervisorID is a recursive FK referencing EMPLOYEE.EmployeeID."}
 ];
-let connecting = false, firstNode = null, drag = null, nextId = 1;
-function status(message){$("diagramStatus").textContent = message}
-function centerOf(node){
-  const x = node.offsetLeft + node.offsetWidth/2;
-  const y = node.offsetTop + node.offsetHeight/2;
-  return {x,y};
+let mapIndex=0,mapNodes=[],mapLinks=[],mapConnect=false,mapFirst=null,mapDrag=null,mapNew=0;
+function mapStatus(s){$("mapStatus").textContent=s}
+function mapNode(name,fields,x,y,id){
+ const n=document.createElement("div");n.className="entity";n.dataset.id=id||("custom"+(++mapNew));n.style.left=x+"px";n.style.top=y+"px";
+ const head=document.createElement("div");head.className="entity-head";
+ const nameInput=document.createElement("input");nameInput.value=name;nameInput.setAttribute("aria-label","Table name");nameInput.addEventListener("pointerdown",e=>e.stopPropagation());nameInput.addEventListener("change",drawMapWires);
+ const del=document.createElement("button");del.textContent="×";del.title="Delete table";del.style.padding="1px 6px";del.addEventListener("click",e=>{e.stopPropagation();mapLinks=mapLinks.filter(l=>l.a!==n.dataset.id&&l.b!==n.dataset.id);n.remove();mapNodes=mapNodes.filter(x=>x!==n);drawMapWires()});
+ head.append(nameInput,del);n.append(head);
+ const body=document.createElement("div");body.className="entity-body";
+ fields.forEach(f=>addMapField(body,f[0],f[1]));n.append(body);
+ n.addEventListener("click",e=>{
+  if(e.target.closest("input,select,button"))return;
+  if(mapConnect){
+   if(!mapFirst){mapFirst=n.dataset.id;n.classList.add("selected");mapStatus("First table selected. Click the second table.");}
+   else if(mapFirst===n.dataset.id)mapStatus("Choose a different table.");
+   else{let label=prompt("Relationship/cardinality label (e.g. 1:M):","1:M");if(label!==null)mapLinks.push({a:mapFirst,b:n.dataset.id,label:label||"Related"});document.querySelectorAll(".entity.selected").forEach(x=>x.classList.remove("selected"));mapFirst=null;mapConnect=false;$("connectTable").classList.remove("primary");drawMapWires();mapStatus("Connector added.");}
+  }
+ });
+ n.addEventListener("pointerdown",e=>{
+  if(e.target.closest("input,select,button")||mapConnect)return;
+  mapDrag={n,x:e.clientX,y:e.clientY,left:n.offsetLeft,top:n.offsetTop};n.classList.add("dragging");n.setPointerCapture(e.pointerId);
+ });
+ n.addEventListener("pointermove",e=>{if(!mapDrag||mapDrag.n!==n)return;n.style.left=Math.max(0,mapDrag.left+e.clientX-mapDrag.x)+"px";n.style.top=Math.max(0,mapDrag.top+e.clientY-mapDrag.y)+"px";drawMapWires()});
+ n.addEventListener("pointerup",()=>{mapDrag=null;n.classList.remove("dragging")});
+ $("mapBoard").append(n);mapNodes.push(n);return n;
 }
-function drawConnectors(){
-  if(!stage || !svg) return;
-  svg.setAttribute("width", stage.clientWidth);
-  svg.setAttribute("height", stage.clientHeight);
-  svg.setAttribute("viewBox", `0 0 ${stage.clientWidth} ${stage.clientHeight}`);
-  svg.innerHTML = `<defs><marker id="arrowHead" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#6b7280"/></marker></defs>`;
-  links.forEach((link,index)=>{
-    const a = stage.querySelector(`[data-node="${link.from}"]`);
-    const b = stage.querySelector(`[data-node="${link.to}"]`);
-    if(!a || !b) return;
-    const p1=centerOf(a), p2=centerOf(b);
-    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-    line.setAttribute("x1",p1.x); line.setAttribute("y1",p1.y);
-    line.setAttribute("x2",p2.x); line.setAttribute("y2",p2.y);
-    line.setAttribute("class","connector-line");
-    line.setAttribute("marker-end","url(#arrowHead)");
-    line.style.pointerEvents="stroke";
-    line.addEventListener("click",()=>{links.splice(index,1);drawConnectors();status("Connector removed.")});
-    svg.appendChild(line);
-    const text=document.createElementNS("http://www.w3.org/2000/svg","text");
-    text.setAttribute("x",(p1.x+p2.x)/2); text.setAttribute("y",(p1.y+p2.y)/2-8);
-    text.setAttribute("class","connector-label"); text.textContent=link.label;
-    svg.appendChild(text);
-  });
+function addMapField(body,name,key=""){
+ const row=document.createElement("div");row.className="field";
+ const sel=document.createElement("select");sel.className="keyselect";["","PK","FK","PK/FK"].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v||"Field";sel.append(o)});sel.value=key;
+ const inp=document.createElement("input");inp.type="text";inp.value=name;inp.setAttribute("aria-label","Attribute name");
+ const rm=document.createElement("button");rm.className="remove";rm.textContent="×";rm.title="Remove field";rm.addEventListener("click",()=>row.remove());
+ row.append(sel,inp,rm);body.append(row);
 }
-function activateNode(node){
-  node.addEventListener("click",e=>{
-    if(e.target.closest(".node-delete")) return;
-    if(connecting){
-      const id=node.dataset.node;
-      if(!firstNode){firstNode=id;node.classList.add("selected-node");status("First entity selected. Now click the second entity.");}
-      else if(firstNode===id){status("Choose a different entity.");}
-      else{
-        const label=prompt("Relationship label (for example, 1 : M or M : N):","1 : M");
-        if(label!==null){links.push({from:firstNode,to:id,label:label.trim()||"Related"});status("Connector added.");}
-        const selected=stage.querySelector(".selected-node");if(selected)selected.classList.remove("selected-node");
-        firstNode=null;connecting=false;$("connectMode").classList.remove("active-tool");drawConnectors();
-      }
-    } else if(!e.target.closest(".node-head button")){
-      const currentName=node.querySelector(".node-head span").textContent;
-      const currentFields=[...node.querySelectorAll(".node-fields div")].map(el=>el.textContent).join("\n");
-      const name=prompt("Table / entity name:",currentName);
-      if(name===null)return;
-      const fields=prompt("Enter one field per line. Example: PK StudentID\\nStudentName\\nFK DepartmentID",currentFields);
-      if(fields===null)return;
-      node.querySelector(".node-head span").textContent=name.trim().toUpperCase()||"ENTITY";
-      node.querySelector(".node-fields").innerHTML="";
-      fields.split("\n").map(s=>s.trim()).filter(Boolean).forEach(field=>{
-        const div=document.createElement("div");
-        const match=field.match(/^(PK(?:,\s*FK)?|FK)\s+(.+)$/i);
-        if(match){const b=document.createElement("b");b.textContent=match[1].toUpperCase();div.append(b,document.createTextNode(" "+match[2]));}
-        else div.textContent=field;
-        node.querySelector(".node-fields").appendChild(div);
-      });
-      drawConnectors();
-    }
-  });
-  node.addEventListener("pointerdown",e=>{
-    if(e.target.closest("button") || connecting) return;
-    drag={node,startX:e.clientX,startY:e.clientY,left:node.offsetLeft,top:node.offsetTop};
-    node.setPointerCapture(e.pointerId);
-  });
-  node.addEventListener("pointermove",e=>{
-    if(!drag || drag.node!==node)return;
-    node.style.left=Math.max(0,drag.left+e.clientX-drag.startX)+"px";
-    node.style.top=Math.max(0,drag.top+e.clientY-drag.startY)+"px";
-    drawConnectors();
-  });
-  node.addEventListener("pointerup",()=>{drag=null});
-  node.querySelector(".node-delete").addEventListener("click",()=>{
-    const id=node.dataset.node;
-    links=links.filter(link=>link.from!==id&&link.to!==id);
-    node.remove();nodes=nodes.filter(n=>n!==node);drawConnectors();status("Entity deleted.");
-  });
+function drawMapWires(){
+ const svg=$("mapWires"),board=$("mapBoard");svg.setAttribute("viewBox",`0 0 ${board.clientWidth} ${board.clientHeight}`);svg.innerHTML='<defs><marker id="mapArrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><path d="M0 0 L9 3.5 L0 7" fill="#6b7280"/></marker></defs>';
+ mapLinks.forEach((l,i)=>{const a=mapNodes.find(n=>n.dataset.id===l.a),b=mapNodes.find(n=>n.dataset.id===l.b);if(!a||!b)return;
+ const x1=a.offsetLeft+a.offsetWidth/2,y1=a.offsetTop+a.offsetHeight/2,x2=b.offsetLeft+b.offsetWidth/2,y2=b.offsetTop+b.offsetHeight/2;
+ const line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);line.setAttribute("class","wire");line.setAttribute("marker-end","url(#mapArrow)");line.style.pointerEvents="stroke";line.addEventListener("click",()=>{mapLinks.splice(i,1);drawMapWires()});svg.append(line);
+ const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",(x1+x2)/2);t.setAttribute("y",(y1+y2)/2-8);t.setAttribute("class","wiretext");t.textContent=l.label;svg.append(t);
+ });
 }
-nodes.forEach(activateNode);
-$("addEntity").addEventListener("click",()=>{
-  const id="entity"+(nextId++);
-  const node=document.createElement("div");node.className="diagram-node";node.dataset.node=id;
-  node.style.left=(30+(nodes.length%3)*270)+"px";node.style.top=(35+Math.floor(nodes.length/3)*190)+"px";
-  node.innerHTML='<div class="node-head"><span>NEW ENTITY</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> EntityID</div><div>AttributeName</div></div>';
-  stage.appendChild(node);nodes.push(node);activateNode(node);drawConnectors();status("Entity added. Click the box to edit its name and fields.");
+function loadMap(){
+ const ex=mappingExercises[mapIndex];$("mapTitle").textContent=ex.title;$("mapPrompt").textContent=ex.prompt;$("mapRule").textContent=ex.rule;
+ $("mapCount").textContent=`Exercise ${mapIndex+1} of ${mappingExercises.length}`;$("mapProgress").style.width=((mapIndex+1)/mappingExercises.length*100)+"%";
+ $("mapBoard").innerHTML="";mapNodes=[];mapLinks=[];mapConnect=false;mapFirst=null;
+ ex.tables.forEach((t,i)=>mapNode(t.name,t.fields,35+(i%3)*245,35+Math.floor(i/3)*190,"ex"+i));
+ $("mapFeedback").classList.add("hidden");mapStatus("Drag table boxes. Edit table names, attributes, and key types. Connect related tables if you want.");
+ drawMapWires();
+}
+$("addTable").onclick=()=>{const n=mapNode("NEW_TABLE",[["ID","PK"],["Attribute",""]],35+(mapNodes.length%3)*245,45+Math.floor(mapNodes.length/3)*190);mapStatus("New table added. Edit its name and fields.")};
+$("mapBoard").addEventListener("dblclick",e=>{if(e.target.id==="mapBoard"||e.target.classList.contains("wirelayer")){let r=$("mapBoard").getBoundingClientRect();mapNode("NEW_TABLE",[["ID","PK"]],e.clientX-r.left,e.clientY-r.top)}});
+$("connectTable").onclick=()=>{mapConnect=!mapConnect;mapFirst=null;$("connectTable").classList.toggle("primary",mapConnect);mapStatus(mapConnect?"Connect mode: click the first table, then the second.":"Connect mode cancelled.")};
+$("resetMap").onclick=loadMap;$("mapPrev").onclick=()=>{mapIndex=(mapIndex-1+mappingExercises.length)%mappingExercises.length;loadMap()};$("mapNext").onclick=()=>{mapIndex=(mapIndex+1)%mappingExercises.length;loadMap()};
+$("checkMap").onclick=()=>{
+ const ex=mappingExercises[mapIndex],actual=mapNodes.map(n=>({name:n.querySelector(".entity-head input").value.trim().toUpperCase(),fields:[...n.querySelectorAll(".field")].map(r=>({name:r.querySelector('input[type=text]').value.trim().toLowerCase(),key:r.querySelector("select").value}))}));
+ const problems=[];
+ ex.tables.forEach(t=>{const found=actual.find(a=>a.name===t.name);if(!found)problems.push("Missing table: "+t.name);else t.fields.forEach(([f,k])=>{const af=found.fields.find(x=>x.name===f.toLowerCase());if(!af)problems.push(`${t.name} is missing ${f}`);else if(k&&af.key!==k)problems.push(`${t.name}.${f} should be marked ${k}`)})});
+ const extra=actual.length-ex.tables.length;
+ const fb=$("mapFeedback");fb.className="feedback "+(problems.length?"bad":"good");fb.classList.remove("hidden");
+ fb.innerHTML=problems.length?"<b>Not quite yet.</b><br>"+problems.map(p=>"• "+esc(p)).join("<br>")+"<br><br><b>Hint:</b> "+esc(ex.hint):"<b>Correct!</b> Your required tables, attributes, and key markings match the expected mapping. "+(extra>0?"You have additional table(s); check whether they are necessary.":"");
+};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+loadMap();
+
+/* Normalization drag-and-drop relation designer. */
+const guidedFD=["OrderID → OrderDate, CustomerID","CustomerID → CustomerName","ProductID → ProductName, SupplierID","SupplierID → SupplierName","(OrderID, ProductID) → Quantity"];
+const normSets={
+ guided:{brief:"Guided dataset: each order has one or more product lines. The dependencies are provided below so the exercise has a definite answer.",fds:guidedFD,attrs:["OrderID","OrderDate","CustomerID","CustomerName","ProductID","ProductName","SupplierID","SupplierName","Quantity"],solution:[["ORDERS",["OrderID:PK","OrderDate","CustomerID:FK"]],["CUSTOMERS",["CustomerID:PK","CustomerName"]],["PRODUCTS",["ProductID:PK","ProductName","SupplierID:FK"]],["SUPPLIERS",["SupplierID:PK","SupplierName"]],["ORDER_DETAILS",["OrderID:PK/FK","ProductID:PK/FK","Quantity"]]]},
+ class:{brief:"This is the table from your uploaded NORMALIZATION EXERCISE. The handout lists the attributes and five sample rows, but it does not state a primary key or functional dependencies. Therefore this mode lets you build a proposed decomposition, but it cannot fairly auto-grade one exact 2NF/3NF answer. Ask your instructor which key/dependencies to assume.",fds:["Not specified in the handout. Identify the key and dependencies from the class instructions before decomposing."],attrs:["OrderID","CustomerID","CustomerName","ProductID","ProductName","SupplierName","OrderDate","Quantity","TotalPrice"],solution:null}
+};
+let normMode="guided",normTables=[],normCounter=0;
+function makeNormTable(name="NEW_RELATION",x=0){
+ const box=document.createElement("div");box.className="task";box.style.flex="1 1 220px";box.style.minWidth="220px";box.dataset.name=name;
+ const top=document.createElement("div");top.className="spread";
+ const inp=document.createElement("input");inp.value=name;inp.style.width="145px";inp.setAttribute("aria-label","Relation name");
+ const del=document.createElement("button");del.textContent="Remove";del.onclick=()=>{box.remove();renderPoolUsed()};
+ top.append(inp,del);
+ const zone=document.createElement("div");zone.className="dropzone";zone.dataset.drop="yes";zone.style.marginTop="9px";zone.innerHTML='<span class="small">Drop attributes here</span>';
+ zone.addEventListener("dragover",e=>{e.preventDefault();zone.style.background="#f5f0fa"});
+ zone.addEventListener("dragleave",()=>zone.style.background="#fcfbfe");
+ zone.addEventListener("drop",e=>{e.preventDefault();zone.style.background="#fcfbfe";const attr=e.dataTransfer.getData("text/plain");if(attr)addNormField(zone,attr)});
+ box.append(top,zone);$("normTables").append(box);normTables.push(box);return box;
+}
+function addNormField(zone,name){
+ if([...zone.querySelectorAll(".normfield")].some(x=>x.dataset.attr===name))return;
+ const empty=zone.querySelector(".small");if(empty)empty.remove();
+ const row=document.createElement("div");row.className="field normfield";row.dataset.attr=name;
+ const sel=document.createElement("select");sel.className="keyselect";["","PK","FK","PK/FK"].forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v||"Field";sel.append(o)});
+ const label=document.createElement("span");label.textContent=name;label.style.flex="1";
+ const rm=document.createElement("button");rm.className="remove";rm.textContent="×";rm.onclick=()=>{row.remove();renderPoolUsed()};
+ row.append(sel,label,rm);zone.append(row);renderPoolUsed();
+}
+function renderPoolUsed(){
+ const pool=$("attributePool");pool.innerHTML="";
+ const all=normSets[normMode].attrs,used=[...$("normTables").querySelectorAll(".normfield")].map(x=>x.dataset.attr);
+ all.forEach(a=>{const chip=document.createElement("span");chip.className="chip"+(used.includes(a)?" used":"");chip.textContent=a;chip.draggable=!used.includes(a);chip.tabIndex=0;
+ chip.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",a));
+ chip.addEventListener("click",()=>{if(used.includes(a))return;let target=prompt("Enter the relation number to place "+a+" in (1, 2, 3, etc.):","1");let n=Number(target)-1;if(Number.isInteger(n)&&normTables[n])addNormField(normTables[n].querySelector(".dropzone"),a)});
+ pool.append(chip)});
+}
+function resetNorm(){
+ $("normTables").innerHTML="";normTables=[];const set=normSets[normMode];
+ $("normBrief").textContent=set.brief;$("fdText").textContent=set.fds.join(" • ");
+ if(normMode==="guided"){["ORDERS","CUSTOMERS","PRODUCTS","SUPPLIERS","ORDER_DETAILS"].forEach(n=>makeNormTable(n))}
+ else{makeNormTable("ORDER_RECORD");}
+ renderPoolUsed();$("normFeedback").classList.add("hidden");
+}
+$("normSelect").onchange=e=>{normMode=e.target.value;resetNorm()};
+$("newNormTable").onclick=()=>{normCounter++;makeNormTable("NEW_RELATION_"+normCounter);renderPoolUsed()};
+$("resetNorm").onclick=resetNorm;
+$("checkNorm").onclick=()=>{
+ const fb=$("normFeedback"),set=normSets[normMode];
+ if(!set.solution){fb.className="feedback";fb.classList.remove("hidden");fb.innerHTML="<b>Cannot auto-grade this uploaded activity reliably.</b><br>The handout shows the data but does not specify the primary key or functional dependencies. Use the builder to practice your own decomposition, and compare it with the dependency/key assumptions your instructor gives. I have not invented an official answer.";return}
+ const got=[...$("normTables").children].map(box=>({name:box.querySelector("input").value.trim().toUpperCase(),fields:[...box.querySelectorAll(".normfield")].map(f=>({name:f.dataset.attr,key:f.querySelector("select").value}))}));
+ const issues=[];
+ set.solution.forEach(([name,fields])=>{const rel=got.find(x=>x.name===name);if(!rel)issues.push("Missing relation "+name);else fields.forEach(f=>{let [attr,key=""]=f.split(":");let found=rel.fields.find(x=>x.name===attr);if(!found)issues.push(name+" is missing "+attr);else if(key&&found.key!==key)issues.push(name+"."+attr+" should be "+key)})});
+ const assigned=got.flatMap(r=>r.fields.map(f=>f.name));set.attrs.forEach(a=>{if(!assigned.includes(a))issues.push("Attribute not assigned: "+a)});
+ fb.className="feedback "+(issues.length?"bad":"good");fb.classList.remove("hidden");
+ fb.innerHTML=issues.length?"<b>Review your decomposition:</b><br>"+issues.map(esc).join("<br>"):"<b>Good work!</b> All required attributes are assigned to the expected relations, and the required PK/FK labels are present. Review the functional dependencies to understand why each relation is separate.";
+};
+resetNorm();
+
+/* Written SQL practice with sample solutions */
+const sqlQuestions=[
+ ["CREATE TABLE","Create a table named Students with StudentID INT as the primary key, StudentName VARCHAR(100), and Age INT.","CREATE TABLE Students (\\n    StudentID INT PRIMARY KEY,\\n    StudentName VARCHAR(100),\\n    Age INT\\n);"],
+ ["FOREIGN KEY","Create Enrollments with EnrollmentID INT as its primary key and StudentID INT as a foreign key referencing Students(StudentID).","CREATE TABLE Enrollments (\\n    EnrollmentID INT PRIMARY KEY,\\n    StudentID INT,\\n    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)\\n);"],
+ ["UPDATE","Change the Age to 20 for the student whose StudentID is 1.","UPDATE Students\\nSET Age = 20\\nWHERE StudentID = 1;"],
+ ["DELETE","Delete the student whose StudentID is 1.","DELETE FROM Students\\nWHERE StudentID = 1;"],
+ ["SELECT with WHERE","Display StudentName and Age for students who are 18 or older.","SELECT StudentName, Age\\nFROM Students\\nWHERE Age >= 18;"],
+ ["LIKE","Display all students whose name starts with the letter A.","SELECT *\\nFROM Students\\nWHERE StudentName LIKE 'A%';"],
+ ["CREATE VIEW","Create a view named AdultStudents showing StudentID and StudentName for students aged 18 or older.","CREATE VIEW AdultStudents AS\\nSELECT StudentID, StudentName\\nFROM Students\\nWHERE Age >= 18;"],
+ ["ALTER TABLE","Add an Email column with VARCHAR(100) to the Students table.","ALTER TABLE Students\\nADD Email VARCHAR(100);"]
+];
+sqlQuestions.forEach((q,i)=>{
+ const c=document.createElement("div");c.className="card";
+ c.innerHTML=`<h3>${i+1}. ${esc(q[0])}</h3><p>${esc(q[1])}</p><textarea aria-label="Your SQL answer" placeholder="Write the complete SQL statement here..."></textarea><div class="row" style="margin-top:9px"><button class="primary reveal">Show sample syntax</button><button class="clear">Clear answer</button></div><div class="feedback hidden"><pre></pre></div>`;
+ c.querySelector(".reveal").onclick=()=>{const f=c.querySelector(".feedback");f.classList.remove("hidden");f.querySelector("pre").textContent=q[2].replaceAll("\\n","\n")};
+ c.querySelector(".clear").onclick=()=>{c.querySelector("textarea").value=""};$("sqlTasks").append(c);
 });
-$("connectMode").addEventListener("click",()=>{
-  connecting=!connecting;firstNode=null;
-  stage.querySelectorAll(".selected-node").forEach(n=>n.classList.remove("selected-node"));
-  $("connectMode").classList.toggle("active-tool",connecting);
-  status(connecting?"Connect mode: click the first entity.":"Connect mode cancelled.");
-});
-$("clearConnections").addEventListener("click",()=>{links=[];drawConnectors();status("All connectors cleared.")});
-$("resetDiagram").addEventListener("click",()=>{
-  stage.querySelectorAll(".diagram-node").forEach(n=>n.remove());
-  stage.insertAdjacentHTML("beforeend",`
-    <div class="diagram-node" data-node="student" style="left:45px;top:55px"><div class="node-head"><span>STUDENT</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> StudentID</div><div>StudentName</div><div>Email</div></div></div>
-    <div class="diagram-node" data-node="enrollment" style="left:360px;top:230px"><div class="node-head"><span>ENROLLMENT</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK, FK</b> StudentID</div><div><b>PK, FK</b> CourseID</div><div>EnrollmentDate</div></div></div>
-    <div class="diagram-node" data-node="course" style="left:690px;top:55px"><div class="node-head"><span>COURSE</span><button class="node-delete" title="Delete entity">×</button></div><div class="node-fields"><div><b>PK</b> CourseID</div><div>CourseName</div><div>Units</div></div></div>`);
-  nodes=[...stage.querySelectorAll(".diagram-node")];nodes.forEach(activateNode);
-  links=[{from:"student",to:"enrollment",label:"1 : M"},{from:"course",to:"enrollment",label:"1 : M"}];
-  connecting=false;firstNode=null;$("connectMode").classList.remove("active-tool");drawConnectors();status("Example diagram restored.");
-});
-window.addEventListener("resize",drawConnectors);
 </script>
 </body></html>
